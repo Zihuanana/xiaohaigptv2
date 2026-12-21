@@ -34,6 +34,7 @@ extension/                    Manifest V3 浏览器侧边栏扩展（Edge / Chro
 ## v2 主要能力
 
 - **问答**：站内知识库检索增强（RAG），支持思维链折叠、流式输出、引用溯源、置信度与拒答提示、原生联网搜索。
+- **公众号全量语料（2019–2026）**：`data/wechat_articles.jsonl` 覆盖 819 行 CSV（2019-03-22 ～ 2026-12-09；716 篇有可用正文，41 篇图片海报仅有标题）。检索用中英文关键词 bigram + IDF（含四位年份 token）；关键词无命中时，由 deepseek-flash 协助把问句拆成 3–8 个检索词、逐词匹配（`CAMPUS_WECHAT_LLM_SEARCH=0` 可关）；命中推文正文作为证据，交给 LLM 组织回答并标注出处。
 - **校园导航**：`navigation` 字段返回步行 / 骑行 / 驾车 / 打车 / 摆渡车方案；地图全部使用**高德地图**嵌入；北/百度旧链接已迁移为高德。
 - **园区摆渡车线路图**：导航卡内直接内嵌 `/routemap?from=<站id>&to=<站id>&fit=1`，起点站绿环、终点站红环，并用图例标出「起点 · 1号食堂 / 终点 · 中传专享楼」；可放大到弹窗或新标签打开，线路文字版折叠保留。19:00 后园区内仍保留摆渡车 tab（标记「不在服务时段」，线路图照常可看）。
 - **历史对话迁移**：旧导航记录里的百度链接 / 1 号食堂旧麦当劳坐标会在本地数据迁移脚本里对齐到当前 `campus_nav.json`。
@@ -101,8 +102,9 @@ edge://extensions → 打开「开发人员模式」→ 加载解压缩的扩展
 
 - **对话仅本机保存（2.0.1 隐私修复）**：对话列表/正文存入浏览器 `localStorage`；`/api/conversations*`、`/api/logs*` 已停用；服务端不写 `data/conversations.json` / `data/logs`。换浏览器、无痕窗口或清空站点数据后看不到旧对话；服务端也无法跨设备恢复。
 - **旧对话不会迁移**：2.0.0 及更早的服务器端会话与日志已归档移出生产，新的 2.0.1 从本机开始记录。
+- **公众号全量语料（2026-12-21 晚更新）**：CSV 819 行全部尝试抓取并入库（716 篇可用正文 ≈ 98 万字）。41 篇为纯图片海报（仅标题）；8 篇正文 <40 字；**41 篇已删除/临时链接失效，无法恢复正文**（标题/日期保留；名单见部署记录 `deleted_targets.json`）；2 条同 URL 重复行已去重标记。旧 507 篇的可用文本为其中 68 篇补全了兜底内容。全部 819 行在 JSONL 中；检索只使用 `usable=true` 的 716 篇。
 - **考试功能仍是「预留」状态**：教务只抓「未完成考试」，当前页面显示 0 条（`note: 考试还没出`）；等教务发布未完成考试后同一路径会展开明细，无需改代码。
-- **历史测试未全部迁移**：`tests/test_navigation.py`（50 项）、`tests/test_conversations.py`（7 项）、`tests/test_chat_images.py`（3 项）通过；`test_frontend.py` 等 1.5 时期的前端契约测试与 v2 页面不一致（14 fail / 6 errors），尚未同步。
+- **历史测试未全部迁移**：`tests/test_navigation.py`（50 项）、`tests/test_conversations.py`（7 项）、`tests/test_chat_images.py`（3 项）、`tests/test_wechat_articles.py`（51 项）通过；`test_frontend.py` 等 1.5 时期的前端契约测试与 v2 页面不一致（14 fail / 6 errors），尚未同步。
 - **旧版 `/api/campus-map` 占位接口**仍保留作旧环境回退（`config/campus_map.json` 的 `enabled=false`）；当前网页端优先走 `/routemap`。
 - `routemap/` 运行时的完整工程与编辑器在独立仓库 [Zihuanana/CGo-OpenMap-SmallCity](https://github.com/Zihuanana/CGo-OpenMap-SmallCity)（其 `LICENSE` 随 `web/routemap/` 保留）。
 - 本仓库不包含线上运行数据：`data/conversations.json`、`data/logs/`、`data/index/`、`data/wechat_articles.jsonl` 等；也不包含 `.env.local` / `.env.official` / API Key。
@@ -129,7 +131,7 @@ PYTHONPATH=src python -m unittest discover -s tests -p 'test_chat_images.py'
 | 网页端更新说明 `xiaohaigptv2/` | `1.0.5` | 12-21 上线状态、线路图与高德导航说明、本机对话说明 |
 | 插件下载页 `ai/plugin/` | `1.0.2` | 2.0.0 安装包、BYOK 必填说明与隐私文案更新 |
 | 浏览器扩展 | `2.0.0` | 强制自带 API（BYOK）、网页端共享自带 API、GFM 表格、Aula 适配、三源待办、考试预留 |
-| 后端 | v2 2.0.1 快照 | 思考/流式/联网/ASR/TTS/图片输入/导航/线路图接口；接受客户端 `history`，不再落盘对话 |
+| 后端 | v2 2.0.1 + 全量公众号语料（2026-12-21 晚） | 思考/流式/联网/ASR/TTS/图片输入/导航/线路图接口；接受客户端 `history`，不再落盘对话；819 行公众号全量入库 + LLM 协助关键词检索 |
 
 ## 许可与致谢
 

@@ -1,4 +1,5 @@
 import json
+import os
 import logging
 import re
 import threading
@@ -562,9 +563,28 @@ class GroundedChatService:
                 context["evidence"] = []
                 context["evidence_signal"] = False
         # 2026-12-18 dev20：公众号文章补充检索（RAG 之外）——关键词命中具体文章 → 服务器端 fetch 正文 → 追加为证据
+        # 2026-12-21（2.0.2）：全量 819 行 CSV（2019–2026）已入库；关键词匹配为空时，
+        # 让 LLM 把自然问句改写成检索关键词再匹配一次（CAMPUS_WECHAT_LLM_SEARCH=0 可关）。
         try:
             from .wechat_articles import match_wechat_evidence
             wechat_ev = match_wechat_evidence(query, limit=2)
+            wechat_keywords: List[str] = []
+            if not wechat_ev and os.getenv("CAMPUS_WECHAT_LLM_SEARCH", "1").strip().lower() not in {"0", "false", "off", "no"}:
+                try:
+                    from .wechat_articles import llm_search_keywords, match_articles
+                    wechat_keywords = llm_search_keywords(retrieval_query or query)
+                    if wechat_keywords:
+                        # 逐个关键词匹配（不能拼接：拼接后 coverage 分母变大，单篇文章覆盖不到 50% 会全被拒）
+                        for kw in wechat_keywords:
+                            if not match_articles(kw, 2):
+                                continue
+                            wechat_ev = match_wechat_evidence(kw, limit=2)
+                            if wechat_ev:
+                                context["wechat_search_keywords"] = wechat_keywords
+                                context["wechat_search_used_keyword"] = kw
+                                break
+                except Exception:  # noqa: BLE001 - LLM 协助检索失败不影响原流程
+                    wechat_ev = []
             if wechat_ev:
                 ev = list(context.get("evidence") or [])
                 start = len(ev) + 1

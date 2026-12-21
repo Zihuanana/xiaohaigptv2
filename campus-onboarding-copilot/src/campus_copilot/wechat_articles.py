@@ -3,7 +3,7 @@
 定位：这是本地 RAG 之外的一条**补充证据**通道，不建索引、不改原生知识库。
 
 流程：
-  1. 懒加载 ``data/wechat_articles.jsonl``（507 篇学院公众号文章；进程内单例）；
+  1. 懒加载 ``data/wechat_articles.jsonl``（2019–2026 全量 819 行 CSV 抓取；其中 usable 718 篇有正文；进程内单例）；
   2. ``match_articles(query)``：中文 bigram + 英文词 → 去停用词 → IDF 加权；
      标题命中权重高（1.0），正文命中权重低（0.30~0.45，按词频封顶），
      并用「覆盖度 + 总分 + 总信息量」三道阈值拒绝泛泛而谈的匹配；
@@ -55,6 +55,7 @@ __all__ = [
     "match_articles",
     "fetch_article",
     "match_wechat_evidence",
+    "llm_search_keywords",
     "extract_article_text",
     "select_relevant_excerpt",
     "stats",
@@ -81,7 +82,7 @@ ARTICLES_FILE: Path = _env_path("CAMPUS_WECHAT_ARTICLES_FILE") or (
 )
 CACHE_DIR: Path = _env_path("CAMPUS_WECHAT_CACHE_DIR") or (_DEFAULT_DATA_DIR / "wechat_cache")
 
-# 关键词匹配参数（2026-12-18 用 507 篇真语料 + 十余个自然问题调过）。
+# 关键词匹配参数（2026-12-18 用原 507 篇真语料调过；2026-12-21 扩到 819 篇 CSV 全量，阈值沿用未改）。
 TITLE_WEIGHT = 1.0             # 标题命中：1.0 × IDF
 TEXT_MIN_WEIGHT = 0.30         # 正文只出现 1 次：0.30 × IDF（远低于标题）
 TEXT_MAX_WEIGHT = 0.45         # 正文出现 ≥5 次：封顶 0.45 × IDF
@@ -151,6 +152,10 @@ _CJK_RE = re.compile(r"[\u4e00-\u9fff]+")
 _ASCII_RE = re.compile(r"[a-z0-9][a-z0-9+#._-]*")
 _ASCII_HAS_LETTER = re.compile(r"[a-z]")
 _ASCII_TOKEN_RE = re.compile(r"^[a-z0-9][a-z0-9+#._-]*$")
+# 2026-12-21：全量语料跨 2019–2026 多年，年份（如「2024年招生简章」「2026届」）是强时效信号。
+# 原来纯数字词一律丢弃 → 「2024年本科招生简章」只能靠「年本/本科/招生/简章」匹配，
+# 会把 2022 年的简章排到第一。这里把 19xx/20xx 四位数作为 token 纳入（仍忽略 3D 之外的孤立数字）。
+_YEAR_RE = re.compile(r"^(?:19|20)\d{2}$")
 _PUNCT_SPLIT_RE = re.compile(r"[^\w\u4e00-\u9fff]+")
 _EN_STOP = {
     "the", "is", "are", "was", "were", "what", "how", "can", "do", "does", "did",
@@ -174,7 +179,7 @@ def tokenize_query(query: str) -> List[str]:
 
     规则：
       1. 去多字停用词（按长度降序，替换成空格）；
-      2. 英文/数字词：长度 ≥2 且至少含一个字母（纯数字年份丢弃）；过滤英文停用词；
+      2. 英文/数字词：长度 ≥2 且至少含一个字母；过滤英文停用词；**19xx/20xx 四位年份单独保留**（2026-12-21 起）；
       3. 中文：去掉 _SPLIT_CHARS 里的虚词后，对每段长度 ≥2 的连续汉字取 bigram；
       4. 单字（如「评」「选」）丢弃，避免噪声。
 
@@ -200,6 +205,8 @@ def tokenize_query(query: str) -> List[str]:
                     and _ASCII_HAS_LETTER.search(word)
                     and word not in _EN_STOP
                 ):
+                    tokens.append(word)
+                elif _YEAR_RE.match(word):
                     tokens.append(word)
             for run in _CJK_RE.findall(fragment):
                 if any(ch in _SPLIT_CHARS for ch in run):
@@ -250,7 +257,7 @@ def _contains_token(token: str, text: str) -> bool:
 
 
 class _ArticleIndex:
-    """507 篇公众号文章的只读内存索引（title/text 已 normalize）。"""
+    """全量公众号文章的只读内存索引（title/text 已 normalize；只收 usable 记录）。"""
 
     def __init__(self, rows: List[Dict[str, object]]):
         self.rows = rows
@@ -277,6 +284,10 @@ class _ArticleIndex:
                     except Exception:
                         continue
                     if isinstance(record, dict):
+                        # 2026-12-21：819 行全量 CSV 里含无正文记录（图片海报 41 + 已删除/失效 60），
+                        # 只把 usable=True 的记录放进检索索引；历史 507 数据无此字段，默认收录。
+                        if record.get("usable") is False:
+                            continue
                         rows.append(record)
         except Exception:
             # 数据文件缺失/不可读：返回空索引，调用方按「无命中」处理
@@ -1002,6 +1013,96 @@ def _build_wechat_evidence(
         "matched_terms": list(article.get("matched_terms") or []),
         "wechat_article_id": article.get("id"),
     }
+
+
+_KEYWORD_SYSTEM_PROMPT = """你是校园公众号文章库的检索助手。用户会用自然语言问校园/学院相关的问题。
+请把问题提炼成 3~8 个适合在微信公众号推文标题和正文里做关键词匹配的检索词：
+- 保留专有名词、活动名、年份、专业、部门、地点、时间（例如「2026」「保研」「共享课程」「白杨杯」）；
+- 不要加「学院」「学校」「大学」这类会降低区分度的泛词；
+- 可以补充 1~2 个常见同义/别称（如「综测/综合测评」「迎新/新生报到」）；
+- 只输出 JSON：{"keywords":["词1","词2","词3"]}，不要解释、不要输出其它文字。
+用户问题：{query}
+"""
+
+
+def llm_search_keywords(
+    query: str,
+    *,
+    timeout: Optional[float] = None,
+) -> List[str]:
+    """LLM 协助检索（2.0.2）：把自然问句转成 3~8 个公众号关键词；失败返回 []。
+
+    只在关键词匹配完全没有命中时由 chat.py 调用。只发送用户问题本身（不含网页
+    内容/对话），调用 deepseek-flash（thinking disabled）做一次很短的 JSON 输出；
+    不保存任何内容。任何异常都吞掉，绝不影响问答。
+    """
+    try:
+        if not isinstance(query, str) or not query.strip():
+            return []
+        q = query.strip()[:600]
+        try:
+            from .composition import ProviderConfig, _extract_json
+        except Exception:
+            return []
+        try:
+            config = ProviderConfig.from_env()
+        except Exception:
+            return []
+        if not getattr(config, "enabled", False):
+            return []
+        import json as _json
+        from urllib import request as _urlrequest
+        from urllib.error import HTTPError as _HTTPError
+
+        body = _json.dumps({
+            "model": config.model,
+            "max_tokens": 300,
+            "temperature": 0.0,
+            "thinking": {"type": "disabled"},
+            "messages": [
+                {"role": "system", "content": _KEYWORD_SYSTEM_PROMPT.replace("{query}", q)},
+                {"role": "user", "content": q},
+            ],
+        }, ensure_ascii=False).encode("utf-8")
+        headers = {"Content-Type": "application/json"}
+        if config.api_key:
+            headers["Authorization"] = "Bearer " + config.api_key
+        req = _urlrequest.Request(
+            config.base_url.rstrip("/") + "/chat/completions",
+            data=body, headers=headers, method="POST",
+        )
+        to = float(timeout if timeout is not None else min(15.0, float(getattr(config, "timeout_seconds", 30.0) or 30.0)))
+        try:
+            with _urlrequest.urlopen(req, timeout=to) as resp:
+                data = _json.loads(resp.read().decode("utf-8"))
+        except _HTTPError as exc:
+            try:
+                exc.read()
+            except Exception:
+                pass
+            return []
+        message = ((data.get("choices") or [{}])[0].get("message") or {})
+        content = message.get("content") or ""
+        if isinstance(content, list):
+            content = "".join(str(x.get("text", "")) for x in content if isinstance(x, dict))
+        parsed = _extract_json(str(content))
+        raw = parsed.get("keywords") if isinstance(parsed, dict) else None
+        if isinstance(raw, str):
+            raw = [x for x in re.split(r"[,，、;；\s]+", raw) if x]
+        if not isinstance(raw, list):
+            return []
+        out: List[str] = []
+        for item in raw:
+            if not isinstance(item, str):
+                continue
+            word = re.sub(r"\s+", " ", item).strip().strip('"\'')
+            if 1 <= len(word) <= 24 and word not in out:
+                out.append(word)
+            if len(out) >= 8:
+                break
+        return out
+    except Exception:
+        return []
 
 
 def match_wechat_evidence(

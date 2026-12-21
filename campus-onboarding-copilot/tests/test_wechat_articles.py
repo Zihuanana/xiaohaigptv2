@@ -58,18 +58,21 @@ def _raise_fetcher(url: str) -> str:
 class WechatDataTest(unittest.TestCase):
     """数据拷贝 / 懒加载单例 / stats。"""
 
-    def test_data_file_is_pure_copy_with_507_articles(self):
+    def test_data_file_is_full_corpus_with_819_rows(self):
+        # 2026-12-21：全量 819 行 CSV（2019-03-22 ~ 2026-12-09）抓取结果。
         self.assertEqual(wx.ARTICLES_FILE.resolve(), DATA_FILE.resolve())
         raw_lines = DATA_FILE.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(raw_lines), 507)
+        self.assertEqual(len(raw_lines), 819)
         rows = [json.loads(line) for line in raw_lines if line.strip()]
-        self.assertEqual(len(rows), 507)
-        self.assertEqual(len({row["url"] for row in rows}), 507)
+        self.assertEqual(len(rows), 819)
+        self.assertEqual(len({row["url"] for row in rows}), 817)  # 2 篇同一 URL 的重复行已标记 duplicate
         for row in rows:
             for field in ("url", "title", "ct", "text"):
                 self.assertIn(field, row)
-        self.assertEqual(sum(1 for row in rows if (row.get("text") or "").strip()), 500)
-        # 纯拷贝不含 BOM
+        self.assertEqual(sum(1 for row in rows if (row.get("text") or "").strip()), 718)
+        self.assertEqual(sum(1 for row in rows if row.get("usable") is True), 716)
+        self.assertEqual(sum(1 for row in rows if row.get("status") == "unavailable"), 59)
+        # 本轮抓取不含 BOM
         self.assertFalse(DATA_FILE.read_bytes().startswith(b"\xef\xbb\xbf"))
 
     def test_lazy_singleton_is_loaded_once_and_thread_safe(self):
@@ -79,18 +82,18 @@ class WechatDataTest(unittest.TestCase):
             indexes = list(pool.map(lambda _: wx._article_index(), range(16)))
         self.assertTrue(all(index is indexes[0] for index in indexes))
         self.assertIsNotNone(wx._INDEX)
-        self.assertEqual(indexes[0].n, 507)
+        self.assertEqual(indexes[0].n, 716)
         self.assertIs(wx._article_index(), indexes[0])
 
     def test_stats_reports_counts_and_thresholds(self):
         info = wx.stats()
-        self.assertEqual(info["articles"], 507)
-        self.assertEqual(info["unique_urls"], 507)
-        self.assertEqual(info["nonempty_text"], 500)
-        self.assertEqual(info["empty_text"], 7)
-        self.assertEqual(info["dated"], 507)
-        self.assertEqual(info["ct_min"], "2022-07-22 10:25")
-        self.assertEqual(info["ct_max"], "2026-09-22 22:39")
+        self.assertEqual(info["articles"], 716)
+        self.assertEqual(info["unique_urls"], 716)
+        self.assertEqual(info["nonempty_text"], 716)
+        self.assertEqual(info["empty_text"], 0)
+        self.assertEqual(info["dated"], 716)
+        self.assertEqual(info["ct_min"], "2019-03-22 15:13")
+        self.assertEqual(info["ct_max"], "2026-12-09 11:07")
         self.assertEqual(info["thresholds"]["min_score"], wx.MIN_SCORE)
         self.assertEqual(info["thresholds"]["min_coverage"], wx.MIN_COVERAGE)
         self.assertEqual(info["thresholds"]["min_total_idf"], wx.MIN_TOTAL_IDF)
@@ -119,8 +122,9 @@ class TokenizerTest(unittest.TestCase):
     def test_english_words_and_numeric_words(self):
         self.assertEqual(wx.tokenize_query("AI 专业怎么选"), ["ai", "专业"])
         self.assertEqual(wx.tokenize_query("3D打印"), ["3d", "打印"])
-        # 纯数字年份不算英文词；英文停用词过滤
-        self.assertEqual(wx.tokenize_query("2026"), [])
+        # 2026-12-21：跨 2019–2026 的全量语料里年份是强时效信号 → 四位年份保留
+        self.assertEqual(wx.tokenize_query("2026"), ["2026"])
+        self.assertEqual(wx.tokenize_query("2024年本科招生简章"), ["2024", "年本", "本科", "科招", "招生", "生简", "简章"])
         self.assertEqual(wx.tokenize_query("what is the 3D printer"), ["3d", "printer"])
 
     def test_out_of_vocabulary_tokens_are_not_counted(self):
@@ -163,18 +167,19 @@ class MatchArticlesTest(unittest.TestCase):
         for item in results:
             self.assertIn("军训", item["title"])
             self.assertEqual(item["score"], 1.0)
-        self.assertIn("升旗仪式", results[0]["title"])
-        self.assertIn("军训侧记", results[1]["title"])
-        # 只有 36 字导航废话的「军训进行时」被短文本惩罚压下去
-        self.assertNotIn("军训进行时", [item["title"] for item in results])
+        # 全量语料下最新两篇：2026-09-29 收官稿、2026-09-22 军训进行时
+        self.assertIn("军训圆满收官", results[0]["title"])
+        self.assertIn("军训进行时", results[1]["title"])
+        self.assertTrue(results[0]["ct"].startswith("2026"))
+        self.assertTrue(results[1]["ct"].startswith("2026"))
 
     def test_scholarship_question(self):
         results = wx.match_articles("奖学金怎么评", limit=2)
         self.assertEqual(len(results), 2)
-        self.assertIn("研究生新生", results[0]["title"])
-        self.assertIn("入学须知", results[0]["title"])
         for item in results:
             self.assertIn("奖学金", item["text"])
+        self.assertIn("发布会实录", results[0]["title"])
+        self.assertTrue(any("研究生新生" in item["title"] for item in results))
         self.assertEqual(results[0]["matched_terms"], ["奖学", "学金"])
 
     def test_major_change_question_finds_admissions_faq(self):
@@ -190,12 +195,13 @@ class MatchArticlesTest(unittest.TestCase):
     def test_freshman_report_materials(self):
         results = wx.match_articles("新生报到要带什么材料", limit=2)
         self.assertEqual(len(results), 2)
-        self.assertIn("2026迎新季", results[0]["title"])
-        self.assertIn("新生报到流程", results[0]["title"])
+        # 2025 与 2026 的「新生报到流程及迎新安排」都命中；2025 的正文词频略高先排
+        for item in results:
+            self.assertIn("新生报到流程", item["title"])
+            self.assertIn("迎新季", item["title"])
         self.assertIn("材料", results[0]["matched_terms"])
         self.assertIn("材料", results[0]["text"])
-        self.assertAlmostEqual(results[0]["score"], 0.8609, places=3)
-        self.assertIn("报到流程", results[1]["title"])
+        self.assertAlmostEqual(results[0]["score"], 0.873, places=3)
 
     def test_course_selection_prefers_newest(self):
         results = wx.match_articles("选课怎么选", limit=2)
@@ -702,9 +708,9 @@ class WechatEvidenceTest(unittest.TestCase):
         cases = [
             ("宿舍能用什么电器", "安全小贴士", "大功率电器"),
             ("军训", "军训", "军训"),
-            ("奖学金怎么评", "研究生新生", "奖学金"),
+            ("奖学金怎么评", "发布会实录", "奖学金"),
             ("转专业要什么条件", "本科招生常见问题答疑", "转专业"),
-            ("新生报到要带什么材料", "2026迎新季", "材料"),
+            ("新生报到要带什么材料", "迎新季", "材料"),
             ("选课怎么选", "2026年秋季学期", "选课"),
             ("食堂在哪里", "2026迎新季", "食堂"),
             ("快递站在哪", "园区新生指南", "快递"),
