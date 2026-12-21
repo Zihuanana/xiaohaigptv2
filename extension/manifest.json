@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "XiaohaiGPT 网页助手",
   "short_name": "XiaohaiGPT",
-  "version": "2.0.0.35",
-  "version_name": "2.0.0dev35",
+  "version": "2.0.0",
+  "version_name": "2.0.0",
   "description": "看懂当前网页的 XiaohaiGPT 浏览器侧边栏助手：结合页面 HTML / 元素结构回答操作问题，并把畅课 DDL / 教务考试安排整理成本机待办。",
   "permissions": [
     "storage",

@@ -1,4 +1,4 @@
-/* XiaohaiGPT 网页助手 v2.0.0dev35 — side panel logic
+/* XiaohaiGPT 网页助手 v2.0.0 — side panel logic
  *
  * Privacy contract (also enforced by readPageContextInPage below):
  *   - Only document.title / location.href / document.body.innerText /
@@ -4682,8 +4682,8 @@
 
     try {
       const mf = chrome.runtime && chrome.runtime.getManifest ? chrome.runtime.getManifest() : null;
-      // manifest version must be numeric (2.0.0.30); version_name carries the dev tag (2.0.0dev35).
-      const version = mf ? (mf.version_name || mf.version || '2.0.0dev35') : '2.0.0dev35';
+      // manifest version is numeric (2.0.0); version_name is also 2.0.0.
+      const version = mf ? (mf.version_name || mf.version || '2.0.0') : '2.0.0';
       dom.versionNote.textContent = 'XiaohaiGPT 网页助手 v' + version + ' · 本地优先 · 无追踪';
     } catch (e) { /* default text in HTML is fine */ }
 

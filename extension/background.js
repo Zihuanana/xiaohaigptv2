@@ -1,4 +1,4 @@
-/* XiaohaiGPT 网页助手 v2.0.0dev35 — MV3 service worker
+/* XiaohaiGPT 网页助手 v2.0.0 — MV3 service worker
  *
  * 1) Side Panel: clicking the toolbar action opens popup.html in the browser's
  *    side panel (Chrome/Edge Side Panel API). The manifest intentionally has NO

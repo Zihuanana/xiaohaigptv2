@@ -6,7 +6,7 @@
 - v2 更新说明：<https://hic.zihuanana.top/xiaohaigptv2/>
 - 浏览器插件下载与安装指南：<https://hic.zihuanana.top/ai/plugin/>
 
-> 本文档对应 **2026-12-21 上线快照**：网页端 `2.0.0dev29`、浏览器扩展 `2.0.0dev35`。
+> 本文档对应 **2026-12-21 上线快照**：网页端与浏览器扩展均为 `2.0.0`。
 > 代码按现状开源归档，部分历史测试与文档仍在从 1.5 迁移，详见文末「已知情况」。
 
 ## 仓库结构
@@ -16,7 +16,7 @@ web/                          网页端（部署到站点根的静态文件）
   xiaohaigpt.html             主问答页（含高德导航卡、摆渡车线路图、思考折叠、语音、图片输入等）
   aioffi.html                 官方演示镜像页（由 tools/make_aioffi.py 生成）
   xiaohaigptv2/               v2 更新说明页（线上路径 /xiaohaigptv2/）
-  ai/plugin/                  浏览器插件下载与安装指南（含 dev35 安装包）
+  ai/plugin/                  浏览器插件下载与安装指南（含 2.0.0 安装包）
   routemap/                   园区公共交通线路图（CGo OpenMap 运行时，独立页）
   vendor/katex/               KaTeX 本地资源
   logo/ · fonts/              页面使用的 Logo 与字体
@@ -27,8 +27,8 @@ campus-onboarding-copilot/    后端：FastAPI 服务 + 检索 + 导航 + 图片
   docs/ · contract.md         接口与知识模型文档
 extension/                    Manifest V3 浏览器侧边栏扩展（Edge / Chrome）
   manifest.json · popup.* · background.js · bridge_own_api.js
-  README.md                   扩展变更记录与使用说明（dev35）
-  xiaohaigpt-extension-v2.0.0dev35.zip
+  README.md                   扩展变更记录与使用说明（2.0.0）
+  xiaohaigpt-extension-v2.0.0.zip
 ```
 
 ## v2 主要能力
@@ -38,7 +38,7 @@ extension/                    Manifest V3 浏览器侧边栏扩展（Edge / Chro
 - **园区摆渡车线路图**：导航卡内直接内嵌 `/routemap?from=<站id>&to=<站id>&fit=1`，起点站绿环、终点站红环，并用图例标出「起点 · 1号食堂 / 终点 · 中传专享楼」；可放大到弹窗或新标签打开，线路文字版折叠保留。19:00 后园区内仍保留摆渡车 tab（标记「不在服务时段」，线路图照常可看）。
 - **历史对话迁移**：旧导航记录里的百度链接 / 1 号食堂旧麦当劳坐标会在本地数据迁移脚本里对齐到当前 `campus_nav.json`。
 - **长对话优化**：导航 iframe 用 IntersectionObserver 懒加载（进视口才加载、滚离释放），避免多张高德地图同时加载造成空白。
-- **浏览器扩展 dev35**：Side Panel 网页感知（DOM/HTML/元素结构）、畅课 DDL 与教务考试本机待办、三源聚合、Aula 适配、GFM 表格、语音等；**强制自带 API（BYOK）**——设置里必须填写自己的 OpenAI 兼容 Base URL / API Key / 模型名，不再消耗作者后端额度。网页版默认走本站后端；在插件里填了自带 API 后，网页版也会经扩展后台代理改走你的 API。
+- **浏览器扩展 2.0.0**：Side Panel 网页感知（DOM/HTML/元素结构）、畅课 DDL 与教务考试本机待办、三源聚合、Aula 适配、GFM 表格、语音等；**强制自带 API（BYOK）**——设置里必须填写自己的 OpenAI 兼容 Base URL / API Key / 模型名，不再消耗作者后端额度。网页版默认走本站后端；在插件里填了自带 API 后，网页版也会经扩展后台代理改走你的 API。
 - **文档 / 公式 / 图片**：LaTeX 公式渲染；用户上传图片可进入视觉理解；Word / Markdown 导出等依赖默认后端的能力在 BYOK 模式下停用。
 - **隐私**：登录页只发送网址与标题；用户对话、待办只存本机 / 本地数据目录，本仓库不包含任何线上对话数据。
 
@@ -92,10 +92,10 @@ PYTHONPATH=src python -m campus_copilot.cli serve --host 127.0.0.1 --port 8000
 edge://extensions → 打开「开发人员模式」→ 加载解压缩的扩展 → 选择 extension/ 目录
 ```
 
-- **v2.0.0dev35 起必须自带 API**：打开侧边栏 → 齿轮设置 →「自带 API（必填）」→ 填 Base URL（例如 `https://api.deepseek.com`）、API Key、模型名（例如 `deepseek-chat`）→「保存自带 API」。
+- **2.0.0 起必须自带 API**：打开侧边栏 → 齿轮设置 →「自带 API（必填）」→ 填 Base URL（例如 `https://api.deepseek.com`）、API Key、模型名（例如 `deepseek-chat`）→「保存自带 API」。
 - 支持 OpenAI 兼容接口（DeepSeek / OpenAI 等）。Key 只保存在本机 `chrome.storage.local`，只发送给你填写的接口。
 - BYOK 模式下停用：依赖默认后端的 PDF 全文、页面截图、Word / Markdown 导出、对话列表同步；页面 HTML/文字/控件结构读取、问答、畅课待办与教务考试识别仍可用。
-- 详见 `extension/README.md`（含 dev34/dev35 变更与测试记录）。
+- 详见 `extension/README.md`（含开发变更与测试记录）。
 
 ## 已知情况 / 未完成项（2026-12-21 核对）
 
@@ -123,11 +123,11 @@ PYTHONPATH=src python -m unittest discover -s tests -p 'test_chat_images.py'
 
 | 组件 | 版本 | 说明 |
 |---|---|---|
-| 网页端 `xiaohaigpt.html` / `aioffi.html` | `2.0.0dev29` | 高德全量嵌入、摆渡车线路图内嵌+高亮、旧麦当劳坐标迁移、导航 iframe 懒加载、停车时段保留 tab |
-| 网页端更新说明 `xiaohaigptv2/` | `1.0.3` | 12-21 上线状态、线路图与高德导航说明 |
-| 插件下载页 `ai/plugin/` | `1.0.1` | dev35 安装包、BYOK 必填说明与隐私文案更新 |
-| 浏览器扩展 | `2.0.0dev35` | 强制自带 API（BYOK）、网页端共享自带 API、GFM 表格、Aula 适配、三源待办、考试预留 |
-| 后端 | v2 dev29 快照 | 思考/流式/联网/ASR/TTS/图片输入/导航/线路图接口 |
+| 网页端 `xiaohaigpt.html` / `aioffi.html` | `2.0.0` | 高德全量嵌入、摆渡车线路图内嵌+高亮、旧麦当劳坐标迁移、导航 iframe 懒加载、停车时段保留 tab |
+| 网页端更新说明 `xiaohaigptv2/` | `1.0.4` | 12-21 上线状态、线路图与高德导航说明 |
+| 插件下载页 `ai/plugin/` | `1.0.2` | 2.0.0 安装包、BYOK 必填说明与隐私文案更新 |
+| 浏览器扩展 | `2.0.0` | 强制自带 API（BYOK）、网页端共享自带 API、GFM 表格、Aula 适配、三源待办、考试预留 |
+| 后端 | v2 2.0.0 快照 | 思考/流式/联网/ASR/TTS/图片输入/导航/线路图接口 |
 
 ## 许可与致谢
 

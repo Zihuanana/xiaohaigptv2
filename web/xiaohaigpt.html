@@ -927,7 +927,7 @@
       <source srcset="logo/logov2new1221-01-01-dark.svg" media="(prefers-color-scheme: dark)">
       <img class="about-logo" src="logo/logov2new1221-01-01.svg" alt="XiaohaiGPT">
     </picture>
-    <div class="about-ver">Version 2.0.0dev29</div>
+    <div class="about-ver">Version 2.0.0</div>
     <div class="about-kb" id="aboutKb">知识库分块 ——</div>
     <div class="about-new"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-sparkles"/></svg> 深度思考 · 语音输入 · 图片问答 · 对话管理 · 百度地图导航</div>
     <div class="about-line">Proudly Adjusted by Zihuanana</div>
@@ -3225,8 +3225,8 @@
     imgViewer.classList.add('show');
   }
   function closeImgViewer() { if (imgViewer) imgViewer.classList.remove('show'); }
-  /* 隐藏入口：输入 管理员口令 → 清空输入并跳转统一后台（不提交为问题） */
-  const ADMIN_CODE = '__ADMIN_CODE__'; // 公开仓库已脱敏；上线时请改成自己的口令
+  /* 隐藏入口：输入 19541954 → 清空输入并跳转统一后台（不提交为问题） */
+  const ADMIN_CODE = '19541954';
   inputEl.addEventListener('input', () => {
     if (inputEl.value === ADMIN_CODE) { inputEl.value = ''; location.href = 'admin'; return; }
     autoGrow();
@@ -3241,7 +3241,7 @@
   sendBtn.addEventListener('click', () => {
     if (!sending && (inputEl.value.trim() || pendingImages.length)) ask(inputEl.value.trim());
   });
-  /* 键盘连击 管理员口令 → 跳转统一后台（与 index 一致；输入框内由上面 input 分支接管） */
+  /* 键盘连击 19541954 → 跳转统一后台（与 index 一致；输入框内由上面 input 分支接管） */
   let adminSeq = '';
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;

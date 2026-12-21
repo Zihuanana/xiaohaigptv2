@@ -1,4 +1,4 @@
-# XiaohaiGPT 网页助手 · v2.0.0dev35
+# XiaohaiGPT 网页助手 · v2.0.0（正式版）
 
 Chrome / Edge **Manifest V3 侧边栏（Side Panel）** 扩展：让 XiaohaiGPT「看懂」你当前打开的网页并给出操作指引；还能把畅课的 DDL、本科教务的考试安排一键整理成本机待办。
 
@@ -17,7 +17,7 @@ Chrome / Edge **Manifest V3 侧边栏（Side Panel）** 扩展：让 XiaohaiGPT�
 
 > 截图说明：使用本地测试夹具页（模拟畅课 URL）＋ 本机预览后端 8799 生成，用来展示真实界面与真实回答；没有使用真实登录态（见「已知限制」）。截图视口 420×860 模拟侧边栏。
 
-### v2.0.0dev35 变更（相对 dev34）—— 正式版强制自带 API（BYOK）+ 网页版共享自带 API
+### v2.0.0 变更（相对 dev34）—— 正式版强制自带 API（BYOK）+ 网页版共享自带 API
 
 - 用户 2026-12-20 18:41：「正式发的时候，强行要求填API，不要用我的。网页版就默认我的API，然后如果在插件侧填了API，那就用他的。」
 - `OWN_API_REQUIRED = true`（popup.js 常量，改成 false 可回退 dev34 的「默认后端 + 可选自带 API」模式）：
@@ -173,7 +173,7 @@ dev22 实测「重新读取」在 Turnitin 弹窗打开时只多 58 字（622→
   `readActiveTab` / `readExtendedPageContextForExtract` 把非顶层 frame 的 innerText 以
   「【页面内嵌框架文字（iframe）】」拼进 page text（≤20000/24000 上限；`rawTextLength` 仍只算主 frame，避免 measure 抖动）。
   这样打开作业的 Turnitin 弹窗（Instructions / Start Date / Due Date / Feedback Release Date / Max Points）后点「重新读取」，文字也进上下文。
-- 版本：extension dev21→**dev22**（manifest 2.0.0.22 / zip `xiaohaigpt-extension-v2.0.0dev35.zip`）。
+- 版本：extension dev21→**dev22**（manifest 2.0.0.22 / zip `xiaohaigpt-extension-v2.0.0.zip`）。
   `xiaohaigpt.html` 未改动（仍 dev22）；本次没动页面文件。
 
 ### v2.0.0dev21 变更（相对 dev20）—— 园区内默认骑行 + 百度路线用规范 POI 名
@@ -204,7 +204,7 @@ dev22 实测「重新读取」在 Turnitin 弹窗打开时只多 58 字（622→
 - **导航卡**：`normalizeStoredMeta` / `makeAssistantMessage` 新增 `navigation` 字段透传；`buildAssistantMessage` 渲染
   百度地图导航卡（模式切换 / iframe / 「在百度地图打开」/ 打车 / 摆渡车占位）。
 - 其他：网页端移除默认四问 / 清空会话 / 顶部线路图与返回文件库按钮、新增左侧「对话管理栏」、语音输入内嵌输入框、新 logo 等（详见 AGENTS.md dev20）。
-- 版本 dev20：manifest 2.0.0.20 / dev20 / zip `xiaohaigpt-extension-v2.0.0dev35.zip`。
+- 版本 dev20：manifest 2.0.0.20 / dev20 / zip `xiaohaigpt-extension-v2.0.0.zip`。
 
 ### v2.0.0dev19 变更（相对 dev18）—— 文档任务升级：用户选格式（docx / md）+ LLM 重新排版 + Word 原生公式
 
@@ -237,7 +237,7 @@ dev22 实测「重新读取」在 Turnitin 弹窗打开时只多 58 字（622→
    - 网页 `citationsHTML(meta, citations)` 同样按 `data.citations` 过滤（调用处改 `citationsHTML(data.citation_metadata, data.citations)`）。
    - 联网来源（search_results / W 编号）路径未动。
 效果：像 118 页总结这种不引用 [Sx] 的回答不再挂 10 条无关来源；只有真写了 [S1] 的回答才显示对应引用。
-版本：manifest 2.0.0.18 / dev18 / zip `xiaohaigpt-extension-v2.0.0dev35.zip`；页面 about-ver dev18 + aioffi 同步。
+版本：manifest 2.0.0.18 / dev18 / zip `xiaohaigpt-extension-v2.0.0.zip`；页面 about-ver dev18 + aioffi 同步。
 
 ### v2.0.0dev17 变更（相对 dev16）—— 告诉模型「存为 Word 文档」按钮存在
 
@@ -380,7 +380,7 @@ dev14 的「📥 抓取本页 PDF」跑通链路但选错了目标（拿到 49 �
 
 ### Edge
 
-1. 解压 `xiaohaigpt-extension-v2.0.0dev35.zip`（或直接使用本 `extension/` 目录），得到一个包含 `manifest.json` 的文件夹。
+1. 解压 `xiaohaigpt-extension-v2.0.0.zip`（或直接使用本 `extension/` 目录），得到一个包含 `manifest.json` 的文件夹。
 2. 地址栏打开 `edge://extensions/`。
 3. 打开左下角（或页面右上）的「**开发人员模式**」。
 4. 点击「**加载解压缩的扩展**」，选择包含 `manifest.json` 的文件夹。
@@ -532,7 +532,7 @@ extension/
 ├── icons/                     icon16 / 32 / 48 / 128（蓝色 logov2-03-web 徽标，透明背景）
 ├── screenshots/               README 截图（420×860 侧栏视口：01-chat / 02-todos / 03-login / 04-settings）
 ├── README.md
-└── xiaohaigpt-extension-v2.0.0dev35.zip   分发用压缩包（不含 zip 自身）
+└── xiaohaigpt-extension-v2.0.0.zip   分发用压缩包（不含 zip 自身）
 ```
 
 `popup.js` 内部按区块组织：常量/状态 → chrome API 兼容封装 → 页面读取（`readPageContextInPage` 自包含、序列化进页面执行；`buildHtmlSnapshot` / `buildElements` 在同函数内）→ 安全 Markdown → 聊天渲染 → SSE + `/api/chat` 降级 → 待办 → 设置 → 初始化。
@@ -590,4 +590,4 @@ extension/
 ---
 
 **版本**：`2.0.0dev13`（manifest `2.0.0.13`；2026-12-18）— Side Panel / 蓝色 logo / 站点字体 / DOM html+elements 抓取 / 登录页四字段全空 / 版本号 dev1  
-**分发包**：`xiaohaigpt-extension-v2.0.0dev35.zip`（根目录即 `manifest.json`，不含 zip 自身）
+**分发包**：`xiaohaigpt-extension-v2.0.0.zip`（根目录即 `manifest.json`，不含 zip 自身）
