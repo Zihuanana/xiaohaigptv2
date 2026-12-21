@@ -149,28 +149,19 @@ class AppHandler(BaseHTTPRequestHandler):
             except PermissionError:
                 self._json({"error": "token_required"}, 401)
             return
-        if path == "/api/logs":
-            self._dialog_logs(query)
-            return
-        if path == "/api/logs/export":
-            self._logs_export(query)
+        # 2026-12-21 2.0.1 隐私整改：服务端不再保存对话日志，也停止提供日志读取/导出
+        if path in ("/api/logs", "/api/logs/export"):
+            self._json({"error": "logs_disabled", "detail": "对话日志不再保存在服务端，已停止提供"}, 410)
             return
         if path == "/api/sessions/stats":
             self._json(self._session_stats())
             return
-        # 2026-12-18 v2 dev20：对话管理（网页端 / 插件端共用同一份对话列表）
+        # 2026-12-21 2.0.1：对话只保存在每个浏览器本机（localStorage）；服务端不再保存/提供全站对话列表
         if path == "/api/conversations":
-            from .conversations import list_conversations
-            self._json({"ok": True, "items": list_conversations(limit=60)})
+            self._json({"ok": True, "items": [], "local_only": True})
             return
         if path.startswith("/api/conversations/"):
-            from .conversations import get_conversation
-            sid = unquote(path[len("/api/conversations/"):]).strip("/")
-            conv = get_conversation(sid)
-            if not conv:
-                self._json({"error": "not_found"}, 404)
-                return
-            self._json({"ok": True, "conversation": conv})
+            self._json({"error": "conversations_local_only", "detail": "对话只保存在当前浏览器本地"}, 410)
             return
         if path in {"/", "/index", "/index.html", "/xiaohaigpt", "/xiaohaigpt.html", "/admin", "/admin.html"}:
             # 美化 URL 支持无扩展名：/xiaohaigpt、/admin、/index 与带 .html 等价
@@ -350,20 +341,15 @@ class AppHandler(BaseHTTPRequestHandler):
                 self._json({"status": "ok", "cleared": cleared})
                 return
 
-            # 2026-12-18 v2 dev20：对话管理 —— 手动删除某个会话（列表里点「删除」）
+            # 2026-12-21 2.0.1：对话在本机浏览器，服务端没有可删除的会话记录；旧客户端调用给兼容空响应
             if path == "/api/conversations/delete":
-                try:
-                    from .conversations import delete_conversation
-                    sid = str(payload.get("id") or payload.get("session_id") or "").strip()
-                    ok = delete_conversation(sid) if sid else False
-                    if ok and self.chat is not None:
-                        try:
-                            self.chat.reset(sid)
-                        except Exception:  # noqa: BLE001
-                            pass
-                    self._json({"ok": ok, "id": sid})
-                except Exception:  # noqa: BLE001
-                    self._json({"ok": False}, 500)
+                sid = str(payload.get("id") or payload.get("session_id") or "").strip()
+                if sid and self.chat is not None:
+                    try:
+                        self.chat.reset(sid)
+                    except Exception:  # noqa: BLE001
+                        pass
+                self._json({"ok": True, "id": sid, "local_only": True})
                 return
 
             query = str(payload.get("query", "")).strip()
@@ -406,10 +392,10 @@ class AppHandler(BaseHTTPRequestHandler):
                     top_k=top_k,
                     page_context=payload.get("page_context"),
                     images=image_inputs or None,
+                    history_override=payload.get("history"),
                 )
                 if saved_images:
                     result["user_images"] = [it["url"] for it in saved_images]
-                self._record_conversation(result, payload.get("page_context"))
                 self._json(result)
             else:
                 self._json({"error": "not_found"}, 404)
@@ -422,12 +408,8 @@ class AppHandler(BaseHTTPRequestHandler):
     # 2026-12「全家桶」增量：SSE 流式对话 / 语音 ASR / 语音 TTS
     # ─────────────────────────────────────────────────────────────
     def _record_conversation(self, result: object, page_context: object) -> None:
-        """对话管理（dev20）：把一次问答写入 data/conversations.json。失败静默，不影响问答。"""
-        try:
-            from .conversations import record_turn
-            record_turn(result if isinstance(result, dict) else {}, page_context)
-        except Exception:  # noqa: BLE001
-            pass
+        """已停用（2026-12-21 2.0.1）：对话只保存在浏览器本地，服务端不再写 data/conversations.json。"""
+        return
 
     def _sse(self, event: str, data: object) -> None:
         chunk = f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
@@ -498,10 +480,10 @@ class AppHandler(BaseHTTPRequestHandler):
                 emit=emit,
                 page_context=payload.get("page_context"),
                 images=image_inputs or None,
+                history_override=payload.get("history"),
             )
             if saved_images:
                 result["user_images"] = [it["url"] for it in saved_images]
-            self._record_conversation(result, payload.get("page_context"))
             emit("result", result)
         except Exception as exc:  # noqa: BLE001 - SSE must end with an event, never a traceback
             try:

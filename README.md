@@ -6,7 +6,7 @@
 - v2 更新说明：<https://hic.zihuanana.top/xiaohaigptv2/>
 - 浏览器插件下载与安装指南：<https://hic.zihuanana.top/ai/plugin/>
 
-> 本文档对应 **2026-12-21 上线快照**：网页端与浏览器扩展均为 `2.0.0`。
+> 本文档对应 **2026-12-21 上线快照**：网页端 `2.0.1`、浏览器扩展 `2.0.0`。
 > 代码按现状开源归档，部分历史测试与文档仍在从 1.5 迁移，详见文末「已知情况」。
 
 ## 仓库结构
@@ -40,7 +40,7 @@ extension/                    Manifest V3 浏览器侧边栏扩展（Edge / Chro
 - **长对话优化**：导航 iframe 用 IntersectionObserver 懒加载（进视口才加载、滚离释放），避免多张高德地图同时加载造成空白。
 - **浏览器扩展 2.0.0**：Side Panel 网页感知（DOM/HTML/元素结构）、畅课 DDL 与教务考试本机待办、三源聚合、Aula 适配、GFM 表格、语音等；**强制自带 API（BYOK）**——设置里必须填写自己的 OpenAI 兼容 Base URL / API Key / 模型名，不再消耗作者后端额度。网页版默认走本站后端；在插件里填了自带 API 后，网页版也会经扩展后台代理改走你的 API。
 - **文档 / 公式 / 图片**：LaTeX 公式渲染；用户上传图片可进入视觉理解；Word / Markdown 导出等依赖默认后端的能力在 BYOK 模式下停用。
-- **隐私**：登录页只发送网址与标题；用户对话、待办只存本机 / 本地数据目录，本仓库不包含任何线上对话数据。
+- **隐私 / 本机对话（2.0.1）**：登录页只发送网址与标题；对话列表与正文只保存在**当前浏览器 localStorage**（`xh_conversations`，最多 30 段），不上传、不跨设备、不共用；服务端已停用 `/api/conversations*` 与 `/api/logs*`，不再写 `data/conversations.json` / `data/logs`。待办只存本机；本仓库不包含任何线上对话数据。
 
 ## 快速开始
 
@@ -60,7 +60,7 @@ cp .env.example .env.local
 
 # 指向包含 files.json / qa/ / files/ / qrcodes.json 的站点根目录；本仓库不含这些内容数据
 export CAMPUS_SITE_ROOT=/path/to/site-root
-export CAMPUS_DATA_DIR=/path/to/data-dir      # 运行数据（索引、日志、对话）会写到这里
+export CAMPUS_DATA_DIR=/path/to/data-dir      # 运行数据（索引、缓存等）会写到这里
 PYTHONPATH=src python -m campus_copilot.cli build --force
 PYTHONPATH=src python -m campus_copilot.cli serve --host 127.0.0.1 --port 8000
 ```
@@ -99,6 +99,8 @@ edge://extensions → 打开「开发人员模式」→ 加载解压缩的扩展
 
 ## 已知情况 / 未完成项（2026-12-21 核对）
 
+- **对话仅本机保存（2.0.1 隐私修复）**：对话列表/正文存入浏览器 `localStorage`；`/api/conversations*`、`/api/logs*` 已停用；服务端不写 `data/conversations.json` / `data/logs`。换浏览器、无痕窗口或清空站点数据后看不到旧对话；服务端也无法跨设备恢复。
+- **旧对话不会迁移**：2.0.0 及更早的服务器端会话与日志已归档移出生产，新的 2.0.1 从本机开始记录。
 - **考试功能仍是「预留」状态**：教务只抓「未完成考试」，当前页面显示 0 条（`note: 考试还没出`）；等教务发布未完成考试后同一路径会展开明细，无需改代码。
 - **历史测试未全部迁移**：`tests/test_navigation.py`（50 项）、`tests/test_conversations.py`（7 项）、`tests/test_chat_images.py`（3 项）通过；`test_frontend.py` 等 1.5 时期的前端契约测试与 v2 页面不一致（14 fail / 6 errors），尚未同步。
 - **旧版 `/api/campus-map` 占位接口**仍保留作旧环境回退（`config/campus_map.json` 的 `enabled=false`）；当前网页端优先走 `/routemap`。
@@ -123,11 +125,11 @@ PYTHONPATH=src python -m unittest discover -s tests -p 'test_chat_images.py'
 
 | 组件 | 版本 | 说明 |
 |---|---|---|
-| 网页端 `xiaohaigpt.html` / `aioffi.html` | `2.0.0` | 高德全量嵌入、摆渡车线路图内嵌+高亮、旧麦当劳坐标迁移、导航 iframe 懒加载、停车时段保留 tab |
-| 网页端更新说明 `xiaohaigptv2/` | `1.0.4` | 12-21 上线状态、线路图与高德导航说明 |
+| 网页端 `xiaohaigpt.html` / `aioffi.html` | `2.0.1` | 2.0.0 的基础上升级：对话只保存在当前浏览器 localStorage，服务端不再储存/暴露全站会话与日志 |
+| 网页端更新说明 `xiaohaigptv2/` | `1.0.5` | 12-21 上线状态、线路图与高德导航说明、本机对话说明 |
 | 插件下载页 `ai/plugin/` | `1.0.2` | 2.0.0 安装包、BYOK 必填说明与隐私文案更新 |
 | 浏览器扩展 | `2.0.0` | 强制自带 API（BYOK）、网页端共享自带 API、GFM 表格、Aula 适配、三源待办、考试预留 |
-| 后端 | v2 2.0.0 快照 | 思考/流式/联网/ASR/TTS/图片输入/导航/线路图接口 |
+| 后端 | v2 2.0.1 快照 | 思考/流式/联网/ASR/TTS/图片输入/导航/线路图接口；接受客户端 `history`，不再落盘对话 |
 
 ## 许可与致谢
 

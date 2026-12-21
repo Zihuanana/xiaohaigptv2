@@ -249,10 +249,10 @@
 
       <section class="article-section faq" id="faq" data-title="常见问题">
         <h2>你可能还想知道</h2>
-        <details open><summary>v2 现在正式上线了吗？<span></span></summary><p><strong>已于 2026 年 12 月 21 日上线</strong>。当前网页端与浏览器插件均为 <strong>2.0.0</strong>（插件须在设置里填写自己的 OpenAI 兼容 API）。本页依据 12 月 17—21 日的开发记录整理，部分界面截图摄于早期开发阶段。</p></details>
+        <details open><summary>v2 现在正式上线了吗？<span></span></summary><p><strong>已于 2026 年 12 月 21 日上线</strong>。当前网页端为 <strong>2.0.1</strong>、浏览器插件为 <strong>2.0.0</strong>（插件须在设置里填写自己的 OpenAI 兼容 API；对话记录只保存在当前浏览器本地，不上传、不跨设备）。本页依据 12 月 17—21 日的开发记录整理，部分界面截图摄于早期开发阶段。</p></details>
         <details><summary>支持哪些浏览器？<span></span></summary><p>当前面向 Edge 与支持 Side Panel 的较新版 Chrome（114+），采用 Manifest V3。Firefox 不支持这套 Side Panel API，暂不在支持范围内。</p></details>
         <details><summary>模型会自己点击网页或下载文件吗？<span></span></summary><p>不会擅自执行。模型只能在回答中给出打开、下载或点击建议，侧边栏把它们渲染为按钮；只有你点击按钮后才执行。它不代填账号密码，也不提交登录或其他表单。</p></details>
-        <details><summary>待办和聊天内容会同步到别的设备吗？<span></span></summary><p>不会。它们保存在当前浏览器的本地存储中，不跨设备同步。清除浏览器数据或在设置中清空后无法恢复，重要内容请及时导出或备份。</p></details>
+        <details><summary>待办和聊天内容会同步到别的设备吗？<span></span></summary><p>不会。从 2.0.1 起，对话记录只保存在当前浏览器的本地存储中，不经过服务器、不跨设备同步，也不会出现在别人的对话列表里。清除浏览器数据后无法恢复，重要内容请及时自行备份。</p></details>
         <details><summary>识别出的截止时间和文档内容可以完全相信吗？<span></span></summary><p>不建议。模型抽取、截图理解和全文总结都可能存在误差，扫描件、纯图示页和复杂公式尤其需要复核。考试时间、作业要求与正式材料请以原始页面、原文件和老师通知为准。</p></details>
         <details><summary>v2 如何安装？<span></span></summary><p>可在 Edge 或 Chrome 的扩展管理页开启开发者模式，选择「加载解压缩的扩展」，加载解压后的插件目录。安装包与图文步骤见 <a href="/ai/plugin/">/ai/plugin</a>；2.0.0 起需在设置里填写自己的 OpenAI 兼容 API。</p></details>
       </section>
@@ -269,7 +269,7 @@
   </div>
 </main>
 <footer class="site-footer">
-  <div class="shell"><p><strong>XiaohaiGPT v2 更新博客</strong><br>内容依据 DeepSeek Harness 中的 XiaohaiGPT 开发会话与 v2 项目说明整理。</p><p><time datetime="2026-12-21">Version 1.0.4 · Latest Update on 2026.12.21</time><br><a href="#top">回到顶部<svg class="icon"><use href="#i-up"/></svg></a></p></div>
+  <div class="shell"><p><strong>XiaohaiGPT v2 更新博客</strong><br>内容依据 DeepSeek Harness 中的 XiaohaiGPT 开发会话与 v2 项目说明整理。</p><p><time datetime="2026-12-21">Version 1.0.5 · Latest Update on 2026.12.21</time><br><a href="#top">回到顶部<svg class="icon"><use href="#i-up"/></svg></a></p></div>
 </footer>
 <button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon"><use href="#i-up"/></svg></button>
 <noscript><div class="noscript-note">关闭 JavaScript 时仍可阅读全文；深浅色切换、场景切换与阅读进度需要启用 JavaScript。</div></noscript>

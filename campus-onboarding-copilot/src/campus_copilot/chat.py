@@ -381,16 +381,8 @@ class SessionStore:
                 history = list(self._sessions[session_id])
                 self._sessions.move_to_end(session_id)
                 return history
-        # dev20：内存里没有（服务重启 / 换进程 / 从对话列表打开旧对话）→ 从持久化会话恢复
-        try:
-            from .conversations import history_for_session
-            restored = history_for_session(session_id)
-            if restored:
-                with self._lock:
-                    self._sessions[session_id] = restored[-self.max_turns * 2:]
-                return restored[-self.max_turns * 2:]
-        except Exception:  # noqa: BLE001
-            pass
+        # 2026-12-21 2.0.1：对话只保存在浏览器本机。服务端不再从 data/conversations.json 恢复历史；
+        # 网页端会把本机对话历史随请求的 history 字段带来（见 ChatService.ask 的 history_override）。
         return []
 
     def append(self, session_id: str, query: str, answer: str, citations: List[str]) -> None:
@@ -438,7 +430,10 @@ def _append_dialog_log(
 
     Best-effort by design: any failure is logged as a warning and swallowed so
     dialog logging can never block or break Q&A.
+
+    2026-12-21 2.0.1 隐私整改：对话只存在浏览器本机，服务端不再落盘对话日志。
     """
+    return
     try:
         DIALOG_LOG_DIR.mkdir(parents=True, exist_ok=True)
         path = DIALOG_LOG_DIR / f"{session_id}.md"
@@ -513,11 +508,23 @@ class GroundedChatService:
         emit=None,
         page_context: Optional[Dict[str, object]] = None,
         images: Optional[List[str]] = None,
+        history_override: Optional[List[Dict[str, object]]] = None,
     ) -> Dict[str, object]:
         session_id = session_id or uuid.uuid4().hex
         _safe_emit(emit, "phase", {"phase": "retrieval"})
         _append_dialog_log(session_id, "user", query)
-        history = self.sessions.history(session_id)
+        if isinstance(history_override, list):
+            # 2026-12-21 2.0.1：网页端把本机保存的对话历史随请求带来，服务端不保存会话
+            history = []
+            for item in history_override[-self.sessions.max_turns * 2:]:
+                if not isinstance(item, dict):
+                    continue
+                role = str(item.get("role") or "")
+                content = str(item.get("content") or "").strip()
+                if role in ("user", "assistant") and content:
+                    history.append({"role": role, "content": content[:8000]})
+        else:
+            history = self.sessions.history(session_id)
         retrieval_query = contextualize_query(query, history)
         retrieval_query = rewrite_query_with_glossary(retrieval_query)
         effective_profile = dict(profile or {})

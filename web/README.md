@@ -1,4 +1,4 @@
-# web/ — 网页端快照（2.0.0）
+# web/ — 网页端快照（2.0.1）
 
 按线上站点路径直接放置：
 
@@ -17,3 +17,8 @@
 - **管理口令已脱敏**：`xiaohaigpt.html` 中 `ADMIN_CODE` 已替换为 `__ADMIN_CODE__`，部署时请改回自己的口令。
 - 不包含首页一站通 `index.html` / `admin.html` / `api.php` 与资料库内容，避免把默认口令、用户数据带入公开仓库。
 - `routemap/` 的源码/许可证来自 [Zihuanana/CGo-OpenMap-SmallCity](https://github.com/Zihuanana/CGo-OpenMap-SmallCity)，其中 `LICENSE` 原样保留。
+
+## 2.0.1 隐私修复
+
+- 对话列表与正文只保存在浏览器 `localStorage`（`xh_conversations`）；服务端 `/api/conversations*`、`/api/logs*` 已停用。
+- 部署时必须让 `campus-onboarding-copilot/`、`aioffi-kb/`、`aioffi-data/` 对 Web 服务器不可读（生产用 root 700）；否则 `data/` 会被直链下载。

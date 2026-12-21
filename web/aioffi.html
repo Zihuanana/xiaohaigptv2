@@ -861,7 +861,7 @@
     <button class="cs-filter" type="button" data-conv-filter="sidebar" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-panel-left"/></svg>侧边栏</button>
     <button class="cs-filter" type="button" data-conv-filter="web" role="tab" aria-selected="false">网页</button>
   </div>
-  <div class="cs-label">最近的对话</div>
+  <div class="cs-label">最近的对话 · 仅保存在当前浏览器</div>
   <div class="cs-list" id="convList"><div class="cs-empty">正在读取对话列表…</div></div>
   <nav class="cs-links" aria-label="快捷入口">
     <button class="cs-link" id="csMapBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>园区线路图</button>
@@ -926,7 +926,7 @@
       <source srcset="logo/logov2new1221-01-01-dark.svg" media="(prefers-color-scheme: dark)">
       <img class="about-logo" src="logo/logov2new1221-01-01.svg" alt="XiaohaiGPT">
     </picture>
-    <div class="about-ver">Version 2.0.0</div>
+    <div class="about-ver">Version 2.0.1</div>
     <div class="about-kb" id="aboutKb">知识库分块 ——</div>
     <div class="about-new"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-sparkles"/></svg> 深度思考 · 语音输入 · 图片问答 · 对话管理 · 百度地图导航</div>
     <div class="about-line">由 2024 级智能科学与技术 赵嘉安 开发维护</div>
@@ -2260,7 +2260,17 @@
     const imgs = pendingImages.map(x => x.dataUrl);
     if (sending || (!query && !imgs.length)) return;
     sending = true; sendBtn.disabled = true;
-    addUserMsg(query, imgs.length ? { images: imgs } : {});   // meta={} 触发写入历史（修复：用户消息刷新后消失的根因）
+    /* 2.0.1：会话 id 由浏览器自己生成；对话只保存在本机 */
+    if (!currentSessionId) {
+      currentSessionId = newLocalConvId();
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set('session', currentSessionId);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) { /* ignore */ }
+    }
+    const priorHistory = buildClientHistory();
+    addUserMsg(query, imgs.length ? { images: imgs } : {});   // 用户消息写入本机当前对话历史
     inputEl.value = '';
     autoGrow();
     if (imgs.length) clearPendingImages();
@@ -2269,6 +2279,7 @@
     const body = { query: query };
     if (imgs.length) body.images = imgs;
     if (currentSessionId) body.session_id = currentSessionId;
+    if (priorHistory.length) body.history = priorHistory;
     if (currentPageCtx && (currentPageCtx.url || currentPageCtx.text)) body.page_context = currentPageCtx;
 
     /* 打字指示器 + 阶段状态 + 实时思考区 */
@@ -2379,7 +2390,6 @@
           }
         } catch (e) { /* ignore */ }
       }
-      refreshConvList();   /* dev20：回答完成后刷新对话管理栏（新标题/首条新对话会立刻出现） */
       /* 契约 v1.4：source=web_search 的联网回答统一走 addAiMsg（渲染"联网搜索"标签 +
          search_results 来源卡片 + site_tier 徽标 + [Wx] 引用跳转），不再套拒答样式；
          语料/拒答（unknown / !answerable）仍走 addUnknownMsg 拒答卡片 */
@@ -2391,6 +2401,9 @@
       } else {
         addAiMsg(data);
       }
+      /* 2.0.1：回答后写入当前浏览器 localStorage（本机对话列表） */
+      persistLocalConversation(data);
+      refreshConvList();
       /* 软拒答文案里"点击下方「问师哥师姐」"有按钮可点（契约 3.6 + v1.3） */
       attachSeniorCta(data.query || query);
     } catch (err) {
@@ -3328,11 +3341,126 @@
 
   /* ═══════════════════════════════════════════
      9.5 对话管理（dev20）：新对话 / 对话列表 / 加载 / 删除 / ?session=
-     列表来自后端 /api/conversations（与浏览器插件端共用同一份）；
+     2.0.1：列表与正文只保存在当前浏览器 localStorage（每个浏览器各自独立，不上传、不共用）；
      每项：favicon（来源页面） + 标题（LLM 生成） + 时间。
        · 点 favicon → 新标签打开来源页面（带 #xh_conv=<id>，插件侧栏会切到该对话）
        · 点标题    → 本页加载该对话继续聊（独立对话页面）
      ═══════════════════════════════════════════ */
+  /* ─── 2.0.1：对话只保存在当前浏览器 localStorage ───
+     xh_conversations: [{id,title,created_at,updated_at,turns,preview,page,page_context,messages}]
+     - 不上传、不跨设备；换浏览器/清空站点数据后不会出现别人的对话
+     - 服务端 /api/conversations 已停用；多轮上下文由 buildClientHistory() 随请求 history 发送
+     - xh_chat_history 仍是「当前对话」的消息流，用于刷新兜底（最多 200 条） */
+  const LOCAL_CONV_KEY = 'xh_conversations';
+  const LOCAL_CONV_MAX = 30;
+  function loadLocalConvs() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(LOCAL_CONV_KEY) || '[]');
+      return Array.isArray(arr) ? arr.filter(c => c && typeof c === 'object' && c.id) : [];
+    } catch (e) { return []; }
+  }
+  function saveLocalConvs(list) {
+    let arr = Array.isArray(list) ? list.slice(0, LOCAL_CONV_MAX) : [];
+    for (let i = 0; i < 5; i++) {
+      try { localStorage.setItem(LOCAL_CONV_KEY, JSON.stringify(arr)); return true; }
+      catch (e) { if (!arr.length) return false; arr = arr.slice(0, Math.max(1, Math.floor(arr.length / 2))); }
+    }
+    return false;
+  }
+  function localConvSummary(c) {
+    return {
+      id: c.id,
+      title: c.title || '',
+      created_at: c.created_at || '',
+      updated_at: c.updated_at || '',
+      turns: Number(c.turns) || 0,
+      preview: c.preview || '',
+      page: c.page || null,
+      image_count: (c.messages || []).reduce((n, m) => n + (m && Array.isArray(m.images) ? m.images.length : 0), 0)
+    };
+  }
+  function localConvList() {
+    return loadLocalConvs().map(localConvSummary).sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+  }
+  function getLocalConv(id) {
+    return loadLocalConvs().find(c => c.id === id) || null;
+  }
+  function deleteLocalConv(id) {
+    return saveLocalConvs(loadLocalConvs().filter(c => c.id !== id));
+  }
+  function newLocalConvId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, ''); } catch (e) { /* ignore */ }
+    return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  function localConvPage(ctx) {
+    if (!ctx || typeof ctx !== 'object') return null;
+    const url = String(ctx.url || '').trim().slice(0, 500);
+    const title = String(ctx.title || '').trim().slice(0, 200);
+    if (!(url || title)) return null;
+    return { url: url, title: title, favicon: String(ctx.favicon || '').slice(0, 500) };
+  }
+  /* 把当前 xh_chat_history 的这段对话快照到本机对话列表（不传服务器）。 */
+  function persistLocalConversation(data) {
+    if (!currentSessionId) return;
+    try {
+      const hist = loadHistory();
+      const messages = [];
+      let firstUser = '', lastUser = '', turns = 0;
+      hist.forEach(m => {
+        if (!m || typeof m !== 'object') return;
+        const t = (typeof m.time === 'number' && m.time > 0) ? m.time : 0;
+        if (m.role === 'user') {
+          const content = String(m.content || '');
+          if (!firstUser) firstUser = content;
+          lastUser = content;
+          const msg = { role: 'user', content: content, time: t };
+          if (Array.isArray(m.images) && m.images.length) msg.images = m.images.slice(0, 4);
+          messages.push(msg);
+        } else if (m.role === 'ai' || m.kind === 'ai') {
+          const meta = {};
+          Object.keys(m).forEach(k => {
+            if (k !== 'role' && k !== 'kind' && k !== 'content' && k !== 'time') meta[k] = m[k];
+          });
+          if ((meta.unknown || meta.answerable === false) && !meta.query) meta.query = lastUser;
+          if (meta.role) delete meta.role;
+          messages.push({ role: 'assistant', content: String(m.content || ''), time: t, meta: meta });
+          turns += 1;
+        }
+      });
+      if (!messages.length) return;
+      const list = loadLocalConvs();
+      const old = list.find(c => c.id === currentSessionId) || {};
+      const now = new Date().toISOString();
+      let title = String((data && data.title) || old.title || '').trim();
+      if (!title) title = (firstUser.slice(0, 28) + (firstUser.length > 28 ? '…' : '')) || '新对话';
+      const conv = {
+        id: currentSessionId,
+        title: title.slice(0, 120),
+        created_at: old.created_at || now,
+        updated_at: now,
+        turns: turns,
+        preview: firstUser.slice(0, 120),
+        page: old.page || localConvPage(currentPageCtx),
+        page_context: old.page_context || (currentPageCtx && typeof currentPageCtx === 'object' ? currentPageCtx : null),
+        messages: messages.slice(-120)
+      };
+      if (!conv.page_context) delete conv.page_context;
+      saveLocalConvs([conv].concat(list.filter(c => c.id !== currentSessionId)));
+    } catch (e) { /* 本机存储满了/不可用：不影响问答 */ }
+  }
+  /* 本机对话历史 → 随 /api/chat 发送的 history（仅用于多轮上下文，不落服务端） */
+  function buildClientHistory() {
+    try {
+      const out = [];
+      loadHistory().forEach(m => {
+        if (!m || typeof m !== 'object') return;
+        if (m.role === 'user' && m.content) out.push({ role: 'user', content: String(m.content).slice(0, 8000) });
+        else if ((m.role === 'ai' || m.role === 'assistant' || m.kind === 'ai') && m.content) out.push({ role: 'assistant', content: String(m.content).slice(0, 8000) });
+      });
+      return out.slice(-24);
+    } catch (e) { return []; }
+  }
+
   let convItems = [];
   let convListLoading = false;
   /* dev23：对话搜索 + 来源筛选（全部 / 侧边栏 / 网页） */
@@ -3451,25 +3579,10 @@
   }
 
   async function refreshConvList() {
+    /* 2.0.1：只读本机 localStorage，不再请求服务端 */
     convListLoading = true;
     renderConvList();
-    try {
-      const res = await fetch(API_BASE + '/api/conversations?limit=60');
-      const data = await res.json();
-      if (!res.ok || !data || data.ok !== true) throw new Error('HTTP ' + res.status);
-      convItems = Array.isArray(data.items) ? data.items : [];
-    } catch (e) {
-      convItems = [];
-      const box = document.getElementById('convList');
-      if (box) {
-        box.replaceChildren();
-        const d = document.createElement('div'); d.className = 'cs-empty';
-        d.textContent = '读取对话列表失败：' + String((e && e.message) || e).slice(0, 80);
-        box.appendChild(d);
-      }
-      convListLoading = false;
-      return;
-    }
+    convItems = localConvList();
     convListLoading = false;
     renderConvList();
   }
@@ -3494,39 +3607,35 @@
     chatWrap.appendChild(div);
   }
 
-  async function loadConversation(sid) {
+  function loadConversation(sid) {
     if (sending) { addSysMsg('正在回答中，请稍候再切换对话'); return; }
     if (!sid) return;
     try {
-      const res = await fetch(API_BASE + '/api/conversations/' + encodeURIComponent(sid));
-      let data = null;
-      try { data = await res.json(); } catch (e) { data = null; }
-      if (!res.ok || !data || data.ok !== true || !data.conversation) {
-        throw new Error((data && (data.detail || data.error)) || ('HTTP ' + res.status));
-      }
-      const conv = data.conversation;
+      /* 2.0.1：只从当前浏览器本地读取；服务端不再保存别人的会话 */
+      const conv = getLocalConv(sid);
+      if (!conv) throw new Error('这段对话只保存在原来的浏览器里，当前设备上没有。');
       currentSessionId = conv.id;
       currentPageCtx = (conv.page_context && typeof conv.page_context === 'object') ? conv.page_context : null;
       document.body.classList.add('anim-off');
       clearChatDom();
-      try { localStorage.removeItem(HISTORY_KEY); } catch (e) { /* ignore */ }
       historyRestoring = true;
-      let lastUser = '';
+      const hist = [];
       for (const m of (conv.messages || [])) {
         if (!m || typeof m !== 'object') continue;
         const t = (typeof m.time === 'number' && m.time > 0) ? m.time : 0;
         if (m.role === 'user') {
-          lastUser = String(m.content || '');
-          addUserMsg(lastUser, { images: Array.isArray(m.images) ? m.images : [] }, t);
+          const item = { role: 'user', content: String(m.content || ''), time: t };
+          if (Array.isArray(m.images) && m.images.length) item.images = m.images;
+          hist.push(item);
         } else if (m.role === 'assistant') {
           const meta = (m.meta && typeof m.meta === 'object') ? m.meta : {};
-          const d = Object.assign({ answer: String(m.content || '') }, meta);
-          if (d.unknown || d.answerable === false) addUnknownMsg(Object.assign({ query: lastUser }, d), t);
-          else addAiMsg(d, t);
+          hist.push(Object.assign({ role: 'ai', kind: 'ai', content: String(m.content || ''), time: t }, meta));
         }
       }
-      addConvSourceBanner(conv);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(-200))); } catch (e) { /* ignore */ }
+      restoreHistory();
       historyRestoring = false;
+      addConvSourceBanner(conv);
       document.body.classList.remove('anim-off');
       renderedSeniorIds.clear();
       try {
@@ -3565,22 +3674,14 @@
 
   function removeConversation(c) {
     if (!c || !c.id) return;
-    if (!confirm('确定删除这段对话「' + String(c.title || '对话').slice(0, 40) + '」？\n（服务器日志保留）')) return;
-    (async () => {
-      try {
-        const res = await fetch(API_BASE + '/api/conversations/delete', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: c.id })
-        });
-        let data = null;
-        try { data = await res.json(); } catch (e) { data = null; }
-        if (!res.ok || !data || data.ok !== true) throw new Error((data && (data.detail || data.error)) || ('HTTP ' + res.status));
-        if (currentSessionId === c.id) startNewChat();
-        await refreshConvList();
-      } catch (e) {
-        addSysMsg('删除对话失败：' + String((e && e.message) || e).slice(0, 100));
-      }
-    })();
+    if (!confirm('确定删除这段本机对话「' + String(c.title || '对话').slice(0, 40) + '」？\n（只从当前浏览器删除，不可恢复）')) return;
+    try {
+      deleteLocalConv(c.id);
+      if (currentSessionId === c.id) startNewChat();
+      refreshConvList();
+    } catch (e) {
+      addSysMsg('删除对话失败：' + String((e && e.message) || e).slice(0, 100));
+    }
   }
 
   function openConvSidebar() {
@@ -3617,7 +3718,7 @@
     const initSession = (() => { try { return (new URLSearchParams(location.search).get('session') || '').trim(); } catch (e) { return ''; } })();
     document.body.classList.add('anim-off');
     if (initSession) {
-      /* dev20：URL 带 ?session=<id> → 从后端加载该对话（独立对话页面 / 对话列表点标题进来） */
+      /* 2.0.1：URL 带 ?session=<id> → 从当前浏览器本机加载该对话（对话只保存在本机） */
       loadConversation(initSession);
     } else {
       historyRestoring = true;
