@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XiaohaiGPT 网页助手</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" ry="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></g></symbol>
+  </svg>
+
+  <div id="app">
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-mark" src="icons/icon48.png" alt="" width="36" height="36">
+        <div class="brand-copy">
+          <div class="brand-line">
+            <span class="brand-name">XiaohaiGPT</span>
+            <span class="brand-tag">网页助手</span>
+          </div>
+          <div class="brand-sub">看懂眼前的页面，再回答你</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="connDot" class="conn-dot" title="正在检查后端连接…" role="img" aria-label="后端连接状态"></span>
+        <button id="btnConvs" class="icon-btn" type="button" title="对话列表（与网页端同步）" aria-label="打开对话列表">
+          <svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" type="button" title="设置" aria-label="打开设置">
+          <svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg>
+        </button>
+        <button id="btnClosePanel" class="icon-btn" type="button" title="关闭侧栏" aria-label="关闭侧栏">
+          <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2026-12-18 dev20：对话列表（与网页端 /api/conversations 同步） -->
+    <section id="convPanel" class="conv-panel" aria-label="对话列表" hidden>
+      <div class="conv-head">
+        <span class="conv-head-title">对话列表</span>
+        <span class="conv-head-note">与网页端同步</span>
+        <button id="btnConvsRefresh" class="link-btn" type="button">刷新</button>
+        <button id="btnConvsClose" class="icon-btn conv-close" type="button" aria-label="关闭对话列表">×</button>
+      </div>
+      <div id="convList" class="conv-list"></div>
+      <p class="conv-hint">点 <b>favicon</b> → 打开原网页并回到这段对话；点 <b>标题</b> → 在新标签打开网页版继续聊。</p>
+    </section>
+
+    <section class="page-card" aria-label="当前页面">
+      <div class="page-top">
+        <span class="page-label"><span class="page-pulse" aria-hidden="true"></span>当前页面</span>
+        <span id="pagePill" class="pill pill-loading">读取中…</span>
+        <button id="btnReloadPage" class="link-btn page-reload" type="button" title="重新读取当前页面">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>重新读取
+        </button>
+      </div>
+      <div id="pageTitle" class="page-title">正在读取当前页面…</div>
+      <div id="pageUrl" class="page-url"></div>
+      <div id="pageError" class="page-error" role="alert" hidden></div>
+    </section>
+
+    <div id="loginBanner" class="login-banner" role="status" hidden>
+      <span class="login-lock" aria-hidden="true">🔒</span>
+      <div><strong>登录页：不会采集你的任何个人信息。</strong><span>页面文字不会发送，只发送页面地址。</span></div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="功能切换">
+      <button id="tabChat" class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="viewChat" tabindex="0">
+        <svg class="ico" aria-hidden="true"><use href="#i-chat"></use></svg><span>问 XiaohaiGPT</span>
+      </button>
+      <button id="tabTodos" class="tab" type="button" role="tab" aria-selected="false" aria-controls="viewTodos" tabindex="-1">
+        <svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg><span>DDL / 考试</span>
+        <span id="tabTodoBadge" class="tab-badge" hidden>0</span>
+      </button>
+    </nav>
+
+    <main class="main">
+      <section id="viewChat" class="view" role="tabpanel" aria-labelledby="tabChat">
+        <div id="chatTopline" class="chat-topline" hidden>
+          <span id="sessionLabel" class="session-label"><span class="live-dot" aria-hidden="true"></span>本次会话 · 多轮可追问</span>
+          <div class="topline-actions">
+            <button id="btnRetryTop" class="mini-btn" type="button" title="重新发送上一条提问">↻ 重新提问</button>
+            <button id="btnNewChat" class="mini-btn" type="button" title="清空对话并开启新会话">＋ 新会话</button>
+          </div>
+        </div>
+
+        <div id="chatScroll" class="chat-scroll">
+          <div id="chatEmpty" class="chat-empty">
+            <div class="empty-mark"><img src="icons/icon48.png" alt="" width="54" height="54"></div>
+            <h2>你好，我是小海 👋</h2>
+            <p id="chatEmptyDesc">我已经能看到你正在浏览的页面。可以直接问我这页怎么操作，也可以切到「DDL / 考试」把页面上的时间事项整理成本地待办。</p>
+            <div id="suggestions" class="suggestions" aria-label="试试这样问"></div>
+            <p class="empty-note">回答由 AI 结合页面和站内资料生成，重要信息请以学校官方通知为准。</p>
+          </div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer">
+            <div id="composerCtx" class="composer-ctx">正在读取当前页面…</div>
+            <textarea id="queryInput" class="query-input" rows="2" maxlength="500" placeholder="问问小海：这个页面怎么操作？" aria-label="输入你的问题"></textarea>
+            <div class="composer-bar">
+              <span class="composer-hint">Enter 发送 · Shift+Enter 换行</span>
+              <span class="char-count"><span id="charCount">0</span>/500</span>
+              <button id="btnStop" class="btn-stop" type="button" hidden>■ 停止</button>
+              <button id="btnSend" class="send-btn" type="button" aria-label="发送问题" title="发送" disabled>
+                <svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="viewTodos" class="view" role="tabpanel" aria-labelledby="tabTodos" hidden>
+        <div id="todoScroll" class="todo-scroll">
+          <div class="todo-head">
+            <div class="todo-title-row">
+              <h2>我的 DDL / 考试</h2>
+              <span id="todoSummary" class="todo-summary"></span>
+            </div>
+            <div class="extract-actions">
+              <button id="btnExtractAuto" class="btn btn-primary extract-auto" type="button">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#i-spark"></use></svg>自动识别当前页
+              </button>
+              <button id="btnExtractDdl" class="btn" type="button">从当前页抓取 DDL</button>
+              <button id="btnExtractExam" class="btn" type="button">抓取考试安排</button>
+            </div>
+            <div id="extractHint" class="extract-hint">正在读取当前页面…</div>
+            <div id="extractError" class="extract-error" role="alert" hidden></div>
+            <div class="source-refresh">
+              <button id="btnRefreshSources" class="btn" type="button">⟳ 刷新三个网站</button>
+              <span id="sourceStatus" class="source-status" role="status">打开侧栏会自动从畅课 / 本科教务 / Aula 拉取待办</span>
+            </div>
+            <div class="privacy-note"><span aria-hidden="true">🔐</span><span>待办只存在本机浏览器（chrome.storage.local），不会上传服务器。</span></div>
+          </div>
+
+          <div id="todoToolbar" class="todo-toolbar">
+            <span id="todoCounts" class="todo-counts"></span>
+            <div class="todo-tools">
+              <button id="btnClearDone" class="link-btn" type="button">清空已完成</button>
+              <span class="tool-sep" aria-hidden="true">·</span>
+              <button id="btnClearAll" class="link-btn link-danger" type="button">清空全部</button>
+            </div>
+          </div>
+
+          <div id="todoList" class="todo-list"></div>
+
+          <div id="todoEmpty" class="todo-empty">
+            <div class="todo-empty-mark" aria-hidden="true">🗓️</div>
+            <h3>还没有待办</h3>
+            <p>打开畅课的待办 / 作业页，或本科教务的「我的考试安排」，回来点上面的按钮，小海会帮你整理成清单。</p>
+            <div class="todo-empty-links">
+              <button class="btn" type="button" data-open-url="https://courses.cuc.edu.cn/">打开畅课 ↗</button>
+              <button class="btn" type="button" data-open-url="http://bkjw.cuc.edu.cn/">打开本科教务 ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span class="foot-left"><span aria-hidden="true">🛡️</span> 本地优先 · 不读取账号密码</span>
+      <span id="footApi" class="foot-api" title="当前 API 地址">hic.zihuanana.top/copilot</span>
+    </footer>
+
+    <div id="settingsOverlay" class="overlay" hidden>
+      <section id="settingsSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="sheet-head">
+          <h2 id="settingsTitle">设置</h2>
+          <button id="btnCloseSettings" class="icon-btn" type="button" aria-label="关闭设置">
+            <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <div id="legacyApiBlock">
+          <label class="field-label" for="apiBaseInput">XiaohaiGPT API 地址</label>
+          <input id="apiBaseInput" class="text-input" type="url" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:8799">
+          <p class="field-help">默认已填好线上地址：<code>https://hic.zihuanana.top/copilot</code>。本机预览可改填 <code>http://127.0.0.1:8799</code>。不要填 <code>/api</code> 后缀，也不需要 API Key。</p>
+          <div class="row">
+            <button id="btnSaveSettings" class="btn btn-primary" type="button">保存并测试连接</button>
+            <button id="btnResetApi" class="btn" type="button">恢复默认</button>
+          </div>
+          <div id="connResult" class="conn-result" role="status" hidden></div>
+          </div>
+
+          <div class="sheet-divider"></div>
+          <h3 id="ownApiHeading" class="sheet-h3">自带 API（可选）</h3>
+          <p id="ownApiHelp" class="field-help">不想走默认的 XiaohaiGPT 后端？可开启并填你自己的 <strong>OpenAI 兼容</strong>接口（如 DeepSeek、OpenAI）。开启后，问答与待办识别会直接发到你的接口，用你自己的 API Key；对话列表同步、PDF 全文、Word 导出等仍依赖默认后端，在自带 API 模式下会停用。</p>
+          <label class="own-api-toggle" for="ownApiEnabled"><input id="ownApiEnabled" type="checkbox"> 使用我自己的 API（OpenAI 兼容）</label>
+          <label class="field-label" for="ownApiBase">接口地址（Base URL）</label>
+          <input id="ownApiBase" class="text-input" type="url" spellcheck="false" autocomplete="off" placeholder="https://api.deepseek.com">
+          <label class="field-label" for="ownApiKey">API Key（只存在本机）</label>
+          <input id="ownApiKey" class="text-input" type="password" spellcheck="false" autocomplete="off" placeholder="sk-…">
+          <label class="field-label" for="ownApiModel">模型名</label>
+          <input id="ownApiModel" class="text-input" type="text" spellcheck="false" autocomplete="off" placeholder="deepseek-chat">
+          <div class="row">
+            <button id="btnSaveOwnApi" class="btn btn-primary" type="button">保存自带 API</button>
+            <button id="btnClearOwnApi" class="btn" type="button">清空自带 API</button>
+          </div>
+          <div id="ownApiResult" class="conn-result" role="status" hidden></div>
+
+          <div class="sheet-divider"></div>
+          <h3 class="sheet-h3">隐私与数据</h3>
+          <ul class="privacy-list">
+            <li><strong>读取范围：</strong>仅在你打开本扩展侧边栏时，读取当前标签页的标题、地址、可见文字（<code>document.body.innerText</code>）、选中文字，以及清洗后的 DOM 快照（<code>html</code>）与控件清单（<code>elements</code>：链接 / 按钮 / 输入框 / 标题）。</li>
+            <li><strong>绝不读取：</strong>input / textarea / 密码框里已输入的值（HTML 快照会删掉 value 属性与 on* 事件，textarea 文本清空），Cookie、localStorage、账号、密码或验证码。</li>
+            <li><strong>登录页保护：</strong>检测到登录页时，只发送网址与标题，<strong>text / selection / html / elements 全部置空</strong>，并提示不会采集你的任何个人信息。</li>
+            <li><strong>发送范围：</strong>提问或抓取待办时，页面文字、清洗后的 HTML 与控件清单会随请求发送给你配置的 XiaohaiGPT 后端，仅用于本次回答 / 识别；插件不保存网页原文。</li>
+            <li><strong>本地数据：</strong>待办（<code>xh_todos</code>）、对话记录、会话 ID 只保存在本机 <code>chrome.storage.local</code>，不上传、不同步。</li>
+            <li><strong>无内置密钥、无统计：</strong>扩展不包含 API Key，不加载任何第三方脚本或埋点。若你自己开启「自带 API」，Key 只保存在本机 <code>chrome.storage.local</code>，并只发送给你填写的那个接口。</li>
+          </ul>
+
+          <div class="sheet-divider"></div>
+          <h3 class="sheet-h3">本机数据</h3>
+          <div class="row">
+            <button id="btnClearChat" class="btn" type="button">清空对话记录</button>
+          </div>
+          <p class="field-help">待办可在「DDL / 考试」页顶部清空。以上数据都只存在本机 <code>chrome.storage.local</code>。</p>
+          <p id="versionNote" class="version-note">XiaohaiGPT 网页助手 v2.0.0dev35</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="confirmOverlay" class="overlay overlay-center" hidden>
+      <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+        <h3 id="confirmTitle">确认</h3>
+        <p id="confirmText"></p>
+        <div class="confirm-actions">
+          <button id="btnConfirmCancel" class="btn" type="button">取消</button>
+          <button id="btnConfirmOk" class="btn btn-danger" type="button">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

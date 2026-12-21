@@ -1,0 +1,16 @@
+{
+  "_comment": "园区摆渡车线路图 —— Central Go Openmap 接入预留（2026-12）。enabled=false 时前端显示占位面板。拿到地图数据后：填 embed_url（iframe 直嵌）或 geojson_url/routes（矢量叠加）并把 enabled 置为 true，前端不用改代码。字段说明见 src/campus_copilot/campus_map.py 顶部。",
+  "enabled": false,
+  "provider": "central-go-openmap",
+  "provider_name": "Central Go Openmap",
+  "title": "园区摆渡车线路图",
+  "note": "线路图数据接入中，敬请期待。",
+  "embed_url": "",
+  "geojson_url": "",
+  "script_url": "",
+  "style_url": "",
+  "center": null,
+  "zoom": 15,
+  "routes": [],
+  "updated_at": null
+}

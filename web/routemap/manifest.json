@@ -1,0 +1,167 @@
+{
+  "name": "CGo OpenMap 线路图开放平台",
+  "short_name": "CGo开放地图",
+  "description": "轻量、现代化的共建开源城市轨道交通智能交互线路图平台，支持离线查询、时刻表与交互规划。",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "dir": "ltr",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "categories": [
+    "navigation",
+    "travel",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://openmap.centralgo.site/manifest.json",
+      "id": "./index.html"
+    }
+  ],
+  "iarc_rating_id": "e84b0053-a6b6-4258-a70b-47e16d3a043d",
+  "scope_extensions": [
+    {
+      "type": "origin",
+      "origin": "https://*.centralgo.site"
+    },
+    {
+      "type": "origin",
+      "origin": "https://centralgo.site"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "widgets": [
+    {
+      "name": "CGo OpenMap 快速定位",
+      "short_name": "地图定位",
+      "description": "快速查看就近轨道交通线路与车站",
+      "tag": "cgo-openmap-widget",
+      "template": "widget-template",
+      "ms_ac_template": "widget-ms.json",
+      "data": "widget-data.json",
+      "type": "application/json",
+      "screenshots": [
+        {
+          "src": "./assets/images/screenshot-mobile.png",
+          "sizes": "750x1334",
+          "label": "Widget Preview"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/mapicon.png",
+      "sizes": "300x300",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/mapicon2.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./assets/images/screenshot-1.png",
+      "sizes": "2000x1500",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "CGo OpenMap 线路图开放平台 - 桌面端城市全景展示"
+    },
+    {
+      "src": "./assets/images/screenshot-mobile.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "CGo OpenMap 线路图开放平台 - 移动端便捷浏览与导航"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "字母检索",
+      "short_name": "字母检索",
+      "description": "按字母 A-Z 查看入驻城市列表",
+      "url": "./index.html?tab=alpha",
+      "icons": [
+        {
+          "src": "./assets/icons/shortcut-sort.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "最近城市",
+      "short_name": "最近城市",
+      "description": "按距您由近到远查看城市",
+      "url": "./index.html?tab=distance",
+      "icons": [
+        {
+          "src": "./assets/icons/shortcut-location.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "最近使用",
+      "short_name": "最近使用",
+      "description": "查看最近浏览过的城市线路图",
+      "url": "./index.html?tab=recent",
+      "icons": [
+        {
+          "src": "./assets/icons/shortcut-time.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

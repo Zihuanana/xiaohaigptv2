@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "XiaohaiGPT 网页助手",
+  "short_name": "XiaohaiGPT",
+  "version": "2.0.0.35",
+  "version_name": "2.0.0dev35",
+  "description": "看懂当前网页的 XiaohaiGPT 浏览器侧边栏助手：结合页面 HTML / 元素结构回答操作问题，并把畅课 DDL / 教务考试安排整理成本机待办。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:8799/*",
+    "http://localhost:8799/*",
+    "https://hic.zihuanana.top/*",
+    "*://*.cuc.edu.cn/*",
+    "*://cuc.edu.cn/*"
+  ],
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/xiaohaigpt*",
+        "*://*/copilot/xiaohaigpt*",
+        "https://hic.zihuanana.top/ai*",
+        "http://127.0.0.1:8799/ai*",
+        "http://localhost:8799/ai*"
+      ],
+      "js": ["bridge_own_api.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "XiaohaiGPT 网页助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

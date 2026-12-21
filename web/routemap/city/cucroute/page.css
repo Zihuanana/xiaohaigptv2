@@ -1,0 +1,139 @@
+@font-face {
+    font-family: "CUC OPPO";
+    src: url("./assets/fonts/OPPOSans40.woff2") format("woff2");
+    font-weight: 100 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* CGo's own components use these tokens (not the body font). Point them all at OPPO too. */
+:root, html, body {
+    --font-sans: "CUC OPPO", "OPPO Sans 4.0", sans-serif;
+    --font-en: "CUC OPPO", "OPPO Sans 4.0", sans-serif;
+}
+
+/* Standalone /routemap page chrome — 2026-10 source map style */
+
+html body, html body button, html body input, html body textarea, html body select { font-family: "CUC OPPO", sans-serif !important; }
+
+.tool-header,
+#nal-notice-container,
+.cgo-toast-container,
+#cgo-toast { display: none !important; }
+
+/* The three right-edge stations added in the editor are direction-only endpoints;
+   the visible map stays cropped at the original PDF x=1062.63 edge. */
+[data-sid="station_5"].station,
+[data-sid="station_6"].station,
+[data-sid="station_7"].station,
+[data-sid="station_5"].label-group,
+[data-sid="station_6"].label-group,
+[data-sid="station_7"].label-group {
+    display: none !important;
+}
+
+html, body { background: #fff !important; }
+
+#cuc-masthead {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 950;
+    box-sizing: border-box; display: flex; align-items: flex-start; gap: 20px;
+    padding: 12px 26px 9px;
+    background: #fff;
+    border-bottom: 1px solid #F3E6D7;
+    font-family: "CUC OPPO", sans-serif;
+    color: #221815;
+    pointer-events: none;
+    user-select: none;
+}
+#cuc-masthead .cuc-title-wrap { display: flex; align-items: center; gap: 15px; flex: 0 0 auto; }
+#cuc-masthead .cuc-logo { width: 63px; height: 46px; object-fit: contain; display: block; flex: none; }
+#cuc-masthead .cuc-kicker { font-size: 11px; line-height: 15px; color: #D98236; letter-spacing: .02em; white-space: nowrap; }
+#cuc-masthead .cuc-title { font-size: 18px; line-height: 25px; font-weight: 700; color: #D98236; margin: 0; letter-spacing: .04em; }
+#cuc-masthead .cuc-sub-en { font-family: "CUC OPPO", sans-serif; font-size: 8.4px; line-height: 11px; color: #D98236; white-space: nowrap; }
+#cuc-masthead .cuc-sub-en2 { font-family: "CUC OPPO", sans-serif; font-size: 12px; line-height: 15px; font-weight: 700; color: #D98236; white-space: nowrap; }
+
+#cuc-masthead .cuc-legend { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 7px 18px; flex: 1 1 auto; padding-top: 17px; min-width: 0; }
+#cuc-masthead .cuc-legend-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 11px; line-height: 16px; color: #221815; }
+#cuc-masthead .cuc-legend-item small { font-family: "CUC OPPO", sans-serif; font-size: 7px; line-height: 10px; font-weight: 400; color: #221815; display: inline-block; margin-left: 2px; }
+#cuc-masthead .cuc-swatch { position: relative; display: inline-block; width: 56px; height: 15px; border-radius: 3px; background: var(--sw); flex: none; overflow: hidden; }
+#cuc-masthead .cuc-swatch.tram::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 3px; background: #fff; }
+#cuc-masthead .cuc-legend-note { flex-basis: 100%; display: flex; align-items: center; gap: 6px; font-size: 9px; line-height: 13px; color: #9B8C82; margin-top: -1px; }
+#cuc-masthead .cuc-mini-tram, #cuc-masthead .cuc-mini-metro { display: inline-block; width: 19px; height: 7px; border-radius: 2px; background: #93A0A8; position: relative; margin-left: 4px; }
+#cuc-masthead .cuc-mini-tram::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 3px; background: #fff; }
+
+#cuc-masthead .cuc-times { flex: 0 0 auto; width: 262px; margin-left: 4px; text-align: right; color: #E0843F; white-space: nowrap; }
+#cuc-masthead .cuc-time-label { font-size: 10px; line-height: 15px; font-weight: 500; }
+#cuc-masthead .cuc-time-label small { font-family: "CUC OPPO", sans-serif; font-size: 8px; line-height: 11px; font-weight: 400; margin-left: 3px; }
+#cuc-masthead .cuc-time-big { font-family: "CUC OPPO", sans-serif; font-size: 22px; line-height: 25px; font-weight: 700; letter-spacing: .01em; }
+#cuc-masthead .cuc-time-row { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; font-size: 8px; line-height: 14px; margin-top: 1px; color: #D98236; }
+#cuc-masthead .cuc-time-row span { display: inline-flex; align-items: baseline; gap: 3px; }
+#cuc-masthead .cuc-time-row small { font-family: "CUC OPPO", sans-serif; font-size: 5.6px; line-height: 8px; font-weight: 400; }
+#cuc-masthead .cuc-time-row b { font-family: "CUC OPPO", sans-serif; font-size: 12px; line-height: 15px; font-weight: 700; letter-spacing: .01em; }
+
+#cuc-page-foot {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+    box-sizing: border-box; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+    padding: 18px 27px 8px; pointer-events: none; user-select: none;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #fff 42%);
+    font-family: "CUC OPPO", sans-serif;
+    color: #7F7F80; font-size: 10.5px; line-height: 15px;
+}
+#cuc-page-foot .cuc-credit { flex: 0 1 auto; }
+#cuc-page-foot .cuc-credit small { font-family: "CUC OPPO", sans-serif; font-size: 8px; line-height: 11px; }
+#cuc-page-foot .cuc-foot-hint { flex: 1 1 auto; text-align: center; font-size: 9.5px; color: #A9A19A; padding-bottom: 6px; }
+#cuc-page-foot .cuc-direction { flex: 0 0 auto; text-align: right; color: #221815; font-size: 13px; line-height: 18px; font-weight: 500; }
+#cuc-page-foot .cuc-direction small { display: block; font-family: "CUC OPPO", sans-serif; font-size: 8px; line-height: 11px; font-weight: 400; }
+
+/* keep CGo's functional zoom/menu pill, moved below our masthead */
+:root[header-mode="floating"] #modern-zoom-control,
+body[header-mode="floating"] #modern-zoom-control,
+#modern-zoom-control {
+    top: 152px !important;
+    left: 18px !important;
+}
+#legend-overlay { z-index: 1200; }
+
+/* keep hover tooltip away from masthead */
+#line-tooltip { z-index: 1100; }
+
+/* Long user-specified station names must stay complete in the station card too. */
+#info-panel .panel-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 8px;
+}
+#info-panel .header-name-group {
+    flex: 1 1 100%;
+    min-width: 0;
+    overflow: visible;
+    padding-right: 40px;
+}
+#info-panel .panel-cn-name,
+#info-panel .panel-en-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.28;
+}
+#info-panel .panel-cn-name { letter-spacing: .2px; }
+#info-panel .panel-en-name { font-family: "CUC OPPO", sans-serif; }
+#info-panel .panel-badges {
+    flex-wrap: wrap;
+    margin-left: 0;
+}
+
+@media (max-width: 1280px) {
+    #cuc-masthead .cuc-times { width: 220px; }
+    #cuc-masthead .cuc-title { font-size: 16px; }
+    #cuc-masthead .cuc-kicker { font-size: 10px; }
+    #cuc-page-foot .cuc-foot-hint { display: none; }
+}
+@media (max-width: 900px) {
+    #cuc-masthead { flex-wrap: wrap; gap: 6px 14px; padding: 8px 14px 6px; }
+    #cuc-masthead .cuc-logo { width: 46px; height: 34px; }
+    #cuc-masthead .cuc-times { width: 100%; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; }
+    #cuc-masthead .cuc-time-row { justify-content: flex-start; }
+    #cuc-masthead .cuc-legend { padding-top: 0; }
+    #cuc-page-foot { padding: 12px 14px 6px; }
+    #cuc-page-foot .cuc-direction { display: none; }
+}

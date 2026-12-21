@@ -1,0 +1,14 @@
+.DS_Store
+.env.local
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/
+data/processed/
+data/index/
+data/senior/
+data/sync-report.json
+data/audit-report.json
+*.log
+.env.local.bak*

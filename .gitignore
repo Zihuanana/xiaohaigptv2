@@ -1,0 +1,20 @@
+# local env / secrets
+.env
+.env.local
+.env.official
+.env.*.local
+**/.env.local
+**/.env.official
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+# node
+node_modules/
+# runtime data (user conversations, logs, uploaded images, vector db)
+campus-onboarding-copilot/data/
+*.log
+# OS
+.DS_Store
+Thumbs.db

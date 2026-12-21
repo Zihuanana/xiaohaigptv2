@@ -1,0 +1,95 @@
+@font-face {
+    font-family: "CUC OPPO";
+    src: url("./assets/fonts/OPPOSans40.woff2") format("woff2");
+    font-weight: 100 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root, html[data-theme="light"] {
+    --map-bg: #ffffff;
+    --text-main: #221815;
+}
+html, body { background: #ffffff; }
+html body, html body button, html body input, html body textarea, html body select { font-family: "CUC OPPO", sans-serif !important; }
+#map-container, #map-content { background: #ffffff; }
+
+/* PDF: main station Chinese 11.05pt / English 7.83pt, dark warm black
+   2026-12-19: all black (non-orange) station labels scaled to 0.7x,
+   including their line boxes/sub-lines so the tightened main/sub spacing is preserved. */
+.label-group.type-dot .stacn {
+    font-family: "CUC OPPO", sans-serif;
+    font-size: 7.91px;
+    line-height: 9.73px;
+    color: #221815 !important;
+}
+.label-group.type-dot .staen {
+    font-family: "CUC OPPO", sans-serif;
+    font-size: 5.005px;
+    line-height: 6.3px;
+    color: #221815 !important;
+    font-weight: 600;
+}
+.label-group.type-dot .stacn sub {
+    display: inline-block;
+    font-size: 4.34px;
+    line-height: 3.85px;
+    margin-top: -1.05px;
+    font-weight: 400;
+    letter-spacing: 0;
+    vertical-align: baseline;
+}
+.label-group.type-dot .staen sub {
+    display: inline-block;
+    font-size: 3.57px;
+    line-height: 3.36px;
+    margin-top: -0.7px;
+    font-weight: 400;
+    vertical-align: baseline;
+}
+.label-group.type-dot.active .stacn {
+    color: #D0021B !important;
+    font-size: 9.8px;
+}
+.label-group.type-dot.active .staen {
+    color: #D0021B !important;
+    font-size: 5.95px;
+}
+
+/* PDF: orange Lingshui bus stop names at 6.3pt / 4.47pt */
+.label-group.type-dot[data-sid^="B"] .stacn {
+    color: #F39700 !important;
+    font-size: 6.5px;
+    line-height: 8.1px;
+    font-weight: 500;
+}
+.label-group.type-dot[data-sid^="B"] .staen {
+    color: #F39700 !important;
+    font-size: 4.55px;
+    line-height: 5.7px;
+    font-weight: 500;
+}
+.label-group.type-dot[data-sid^="B"].active .stacn {
+    color: #D0021B !important;
+    font-size: 8px;
+}
+.label-group.type-dot[data-sid^="B"].active .staen {
+    color: #D0021B !important;
+    font-size: 5.5px;
+}
+
+/* custom SVG markers */
+.station .cuc-rail-svg,
+.station .cuc-bus-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.station.cuc-rail-station,
+.station.cuc-bus-station {
+    cursor: pointer;
+}
+
+/* CGo line badges: hide generic white halo only for our custom badges */
+.line-badge svg { display: block; }

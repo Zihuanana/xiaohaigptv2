@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="XiaohaiGPT v2 更新博客：浏览器侧边栏、网页感知、畅课与教务待办、PDF 全文理解、Word 与 Markdown 文档导出，以及更清晰的隐私保护。">
+<meta name="theme-color" content="#f5f7fb">
+<title>XiaohaiGPT v2｜从校园问答，到你的网页学习搭子</title>
+<link rel="icon" type="image/png" href="./assets/xiaohaigpt-icon.png">
+<link rel="preload" href="./fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/OppoSans-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){try{var t=localStorage.getItem('xh-blog-theme')||'auto';var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-9 9M18 13v6H5V6h6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3m-8 3h3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4A3.5 3.5 0 0 0 6 7.5v.3A3.5 3.5 0 0 0 4 14a3.5 3.5 0 0 0 3.5 5.5A3.5 3.5 0 0 0 12 17V6.5A3.5 3.5 0 0 0 9.5 4Zm5 0A3.5 3.5 0 0 1 18 7.5v.3a3.5 3.5 0 0 1 2 6.2 3.5 3.5 0 0 1-3.5 5.5A3.5 3.5 0 0 1 12 17V6.5a3.5 3.5 0 0 1 2.5-2.5Z"/><path d="M6 8h3m-4 6h4m6-6h3m-4 6h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.3 9-8 11-4.7-2-8-6-8-11V5z"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l5-5a3.5 3.5 0 0 1 5 0m4 10 1 1a3.5 3.5 0 0 0 5-5l-5-5a3.5 3.5 0 0 0-5 0" transform="translate(-1 -1)"/></symbol>
+</svg>
+<div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#top" aria-label="XiaohaiGPT v2 更新博客首页">
+      <img class="brand-logo logo-light" src="./assets/xiaohaigpt-v2-logo-1221.svg" alt="XiaohaiGPT v2" width="1862" height="301">
+      <img class="brand-logo logo-dark" src="./assets/xiaohaigpt-v2-logo-1221-dark.svg" alt="XiaohaiGPT v2" width="1862" height="301">
+      <span class="brand-divider" aria-hidden="true"></span><span class="brand-note">更新博客</span>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#updates">更新亮点</a><a href="#scenarios">使用场景</a><a href="#privacy">隐私保护</a><a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="切换到深色模式" title="切换深浅色"><svg class="icon theme-sun"><use href="#i-sun"/></svg><svg class="icon theme-moon"><use href="#i-moon"/></svg></button>
+      <button class="icon-button menu-button" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav"><svg class="icon menu-open"><use href="#i-menu"/></svg><svg class="icon menu-close"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+    <a href="#updates">更新亮点</a><a href="#scenarios">使用场景</a><a href="#privacy">隐私保护</a><a href="#faq">常见问题</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="release-meta"><span class="status-badge"><span></span>预计 12.21 上线预览版</span><span>XiaohaiGPT v2 更新日志</span><time datetime="2026-12-18">2026.12.18</time></div>
+      <h1 id="hero-title">这一次，小海不只回答问题。<br>它开始理解你<span class="marked">正在做的事</span>。</h1>
+      <p class="hero-lede">从校园知识问答，到看懂当前网页、整理学习待办、读懂整份课件，再把答案变成一份真正能用的文档——XiaohaiGPT v2 把分散的步骤，连成一条学习路径。</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#updates">阅读本次更新<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="#scenarios">直接看使用场景<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="hero-facts" aria-label="核心特性">
+        <li>Edge / Chrome 侧边栏</li><li>待办保存在本机</li><li>Word / Markdown 导出</li>
+      </ul>
+    </div>
+    <figure class="hero-figure">
+      <div class="browser-frame">
+        <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div>hic.zihuanana.top / xiaohaigpt</div></div>
+        <img src="./assets/xiaohaigpt-v2-web.png" alt="XiaohaiGPT v2 网页端本机预览，展示新版蓝色标识、欢迎页与快捷问题" width="1440" height="1000">
+      </div>
+      <figcaption><span>v2 网页端 · 本机预览实景</span><span class="version-label">2.0.0dev29</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="quick-strip" aria-label="更新速览">
+    <div class="shell quick-grid">
+      <div><svg class="icon"><use href="#i-page"/></svg><p><strong>网页成为上下文</strong><span>文字、结构、控件与当前画面</span></p></div>
+      <div><svg class="icon"><use href="#i-calendar"/></svg><p><strong>待办集中在本机</strong><span>DDL、考试、倒计时与完成状态</span></p></div>
+      <div><svg class="icon"><use href="#i-doc"/></svg><p><strong>答案可以继续加工</strong><span>智能重排，导出 Word / Markdown</span></p></div>
+      <div><svg class="icon"><use href="#i-shield"/></svg><p><strong>隐私边界前置</strong><span>登录页不采集页面内容</span></p></div>
+    </div>
+  </section>
+
+  <div class="article-shell shell">
+    <aside class="toc" aria-label="本文目录">
+      <p>本文目录</p>
+      <nav>
+        <a href="#updates" class="active" aria-current="location">核心变化</a>
+        <a href="#page">看懂当前网页</a>
+        <a href="#scenarios">一天的四种场景</a>
+        <a href="#todo">DDL 与考试</a>
+        <a href="#documents">文档与公式</a>
+        <a href="#answer">回答体验升级</a>
+        <a href="#privacy">隐私与安全</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="toc-status"><span></span>预览版预计 12 月 21 日上线<br>开放功能以当日页面为准</div>
+    </aside>
+    <details class="toc-mobile">
+      <summary>本文目录</summary>
+      <nav aria-label="移动端文章目录"><a href="#updates">核心变化</a><a href="#page">看懂当前网页</a><a href="#scenarios">一天的四种场景</a><a href="#todo">DDL 与考试</a><a href="#documents">文档与公式</a><a href="#answer">回答体验升级</a><a href="#privacy">隐私与安全</a><a href="#faq">常见问题</a></nav>
+    </details>
+
+    <div class="article-content">
+      <section class="article-section opening" id="updates" data-title="核心变化">
+        <h2>从「问小海」，到「让小海一起处理」</h2>
+        <p class="section-lede">v1 解决的是「校园问题去哪儿问」。v2 想继续解决的是：当你已经打开课程页、教务系统或一份课件时，能不能少一次复制、少一次切换、少一步整理。</p>
+        <p>因此，这次最重要的变化不是一个新的聊天框，而是一个常驻浏览器右侧的<strong>网页助手</strong>。它能带着当前页面的上下文回答，也能把其中与你有关的日期、任务和资料整理出来。</p>
+        <div class="update-list">
+          <article><span class="update-icon"><svg class="icon"><use href="#i-page"/></svg></span><div><h3>从知识库，延伸到当前页面</h3><p>不再只凭你描述问题。小海可以结合页面可见文字、清洗后的结构、按钮与链接，以及当前画面来理解你正在看的内容。</p></div></article>
+          <article><span class="update-icon"><svg class="icon"><use href="#i-calendar"/></svg></span><div><h3>从一次回答，延伸到本地待办</h3><p>畅课 DDL 与本科教务考试安排可以集中成列表，带倒计时、完成勾选和来源链接；待办只保存在当前浏览器。</p></div></article>
+          <article><span class="update-icon"><svg class="icon"><use href="#i-doc"/></svg></span><div><h3>从一段答案，延伸到正式文档</h3><p>回答不再止步于聊天气泡。选择 Word 或 Markdown 后，模型会重新组织标题、目录、表格与公式，生成可继续编辑的文件。</p></div></article>
+        </div>
+        <blockquote><p>如果说 v1 是「懂校园的小海」，v2 更接近「懂你此刻在做什么的小海」。</p></blockquote>
+      </section>
+
+      <section class="article-section" id="page" data-title="看懂当前网页">
+        <h2>侧边栏，成为新的主入口</h2>
+        <p>点击浏览器工具栏图标，XiaohaiGPT 会在右侧 Side Panel 中打开。你可以一边看原页面，一边追问；不必把网页内容复制到另一个标签页。</p>
+        <div class="page-demo">
+          <div class="demo-window" aria-label="网页感知问答交互示意">
+            <div class="demo-title"><span class="demo-logo"><img src="./assets/xiaohaigpt-icon.png" alt="" width="128" height="128"></span><div><strong>XiaohaiGPT <small>网页助手</small></strong><span>看懂眼前的页面，再回答你</span></div></div>
+            <div class="demo-context"><span><i></i>当前页面</span><strong>畅课 · 我的待办</strong><small>courses.cuc.edu.cn</small></div>
+            <div class="demo-question">这个页面上的作业什么时候截止？</div>
+            <details class="demo-thinking"><summary>已完成深度思考</summary><p>先识别页面里的课程与截止时间，再按日期整理；如果页面信息不足，会明确说明。</p></details>
+            <div class="demo-answer"><p>我按页面中的课程和日期整理如下：</p><ul><li><strong>第三章习题</strong>：12 月 20 日 23:59</li><li><strong>实验报告二</strong>：12 月 22 日 18:00</li></ul><p>需要回到原页面时，可以点击对应事项的来源链接。</p></div>
+            <span class="demo-caption">交互示意 · 日期仅为示例</span>
+          </div>
+          <div class="page-notes">
+            <h3>它看到的不只是可见文字</h3>
+            <ul class="check-list">
+              <li><strong>页面结构</strong><span>清洗后的 HTML、链接、按钮、标题和表单标签，帮助回答「点哪里」。</span></li>
+              <li><strong>当前画面</strong><span>提问时附上可见区域截图，补足 Canvas 课件、图表等纯文字读不到的内容。</span></li>
+              <li><strong>页面变化</strong><span>识别 SPA 路由与异步正文变化，减少网页已经切换、回答却仍停在旧页面的情况。</span></li>
+              <li><strong>更长对话</strong><span>网页文字、结构与选中内容的上限提升，多轮记忆扩展到 8 轮。</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="spec-row" aria-label="页面上下文容量"><span>可见文字 ≤ 20,000 字</span><span>HTML ≤ 24,000 字符</span><span>结构元素 ≤ 300 条</span><span>8 轮多轮记忆</span></div>
+      </section>
+
+      <section class="article-section" id="scenarios" data-title="一天的四种场景">
+        <h2>一天里，它可以这样帮忙</h2>
+        <p class="section-lede">四项能力不是彼此孤立的功能，而是会自然连在一起的学习流程。</p>
+        <div class="scenario-tabs">
+          <div class="tab-list" role="tablist" aria-label="使用场景">
+            <button type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true" tabindex="0" data-tab="login">登录畅课</button>
+            <button type="button" role="tab" id="tab-todo" aria-controls="panel-todo" aria-selected="false" tabindex="-1" data-tab="todo">整理待办</button>
+            <button type="button" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1" data-tab="pdf">读懂课件</button>
+            <button type="button" role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false" tabindex="-1" data-tab="export">导出笔记</button>
+          </div>
+          <div class="scenario-panel" role="tabpanel" id="panel-login" aria-labelledby="tab-login" data-panel="login">
+            <span class="scenario-tag">打开一个新页面</span><h3>先问「这里怎么登录」，而不是先到处找说明</h3><p>在畅课或统一身份认证页面，小海能根据页面类型给出操作提示。检测到登录页后，它只使用网址与标题，不读取正文、表单内容或密码，并主动说明隐私边界。</p><p class="panel-foot">你可以继续问登录步骤、忘记密码怎么办，但账号密码始终由你在原页面中填写。</p>
+          </div>
+          <div class="scenario-panel" role="tabpanel" id="panel-todo" aria-labelledby="tab-todo" data-panel="todo" hidden>
+            <span class="scenario-tag">开始安排这一周</span><h3>把作业和考试，收进同一张本地清单</h3><p>在畅课待办页选择「自动识别」，或分别抓取 DDL、考试安排。结果会带上课程、截止时间、倒计时和原页面链接；完成后勾一下，工具栏徽标也会同步减少。</p><p class="panel-foot">同名、同课、同截止时间的多条作业也会按独立事项保留，不再被简单合并。</p>
+          </div>
+          <div class="scenario-panel" role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf" data-panel="pdf" hidden>
+            <span class="scenario-tag">课件不再只看当前一页</span><h3>截图理解这一页，全文阅读理解这一份</h3><p>页面中的幻灯片可以靠截图讲解；检测到内嵌 PDF 时，提问还会自动读取可访问的文件全文。你可以要求总结、翻译，或按章节整理整份课件，而不是逐页复制。</p><p class="panel-foot">图示页与扫描件可能没有完整文字层，关键公式和图表仍建议对照原文件。</p>
+          </div>
+          <div class="scenario-panel" role="tabpanel" id="panel-export" aria-labelledby="tab-export" data-panel="export" hidden>
+            <span class="scenario-tag">把回答变成学习资料</span><h3>选择格式，剩下的交给文档任务</h3><p>在回答下选择 Word 或 Markdown。系统会重新排版标题、目录、列表、表格与引用，并把 LaTeX 公式转换为 Word 原生公式；生成后还会回读检查，再开始下载。</p><p class="panel-foot">不是把聊天记录原样塞进文件，而是把它整理成能继续修改的文档。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="article-section" id="todo" data-title="DDL 与考试">
+        <h2>DDL 和考试，不再散在不同页面</h2>
+        <div class="media-split">
+          <div class="media-copy">
+            <p>课程作业在畅课，考试安排在教务系统。v2 把它们整理成同一个待办视图，让你先看到「接下来要做什么」。</p>
+            <ul class="feature-list">
+              <li><span>取全</span><p>畅课页面优先读取站内待办数据，不依赖列表是否展开；接口不可用时再回退到页面识别。</p></li>
+              <li><span>去重</span><p>畅课事项按独立 ID 识别，重复抓取不会重复添加，旧条目也能补齐来源信息。</p></li>
+              <li><span>管理</span><p>倒计时、完成勾选、删除、清空与来源跳转都在侧边栏完成，工具栏显示未完成数量。</p></li>
+              <li><span>本地</span><p>待办写入 <code>chrome.storage.local</code>，不上传服务器，也不会跨设备同步。</p></li>
+            </ul>
+            <p class="fine-print">识别结果可能受页面内容影响，重要时间请以畅课、教务原页面及老师通知为准。</p>
+          </div>
+          <figure class="product-shot">
+            <img src="./assets/sidepanel-todos.png" alt="XiaohaiGPT 浏览器侧边栏中的 DDL 与考试待办列表示意，展示倒计时、课程和来源" width="840" height="1720" loading="lazy">
+            <figcaption>本地待办界面 · 开发预览示意 <a href="./assets/sidepanel-todos.png" target="_blank" rel="noopener">查看原图<svg class="icon"><use href="#i-external"/></svg></a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="article-section" id="documents" data-title="文档与公式">
+        <h2>从一份课件，到一份能继续编辑的文档</h2>
+        <p class="section-lede">v2 的文档任务不是简单「保存回答」。它会把回答、你的要求和参考来源重新组织，再按你选择的格式输出。</p>
+        <ol class="document-flow">
+          <li><strong>读取</strong><span>回答、要求、页面与 PDF 内容</span></li>
+          <li><strong>理解</strong><span>重组章节和论证顺序</span></li>
+          <li><strong>重排</strong><span>标题、目录、表格、公式与引用</span></li>
+          <li><strong>导出</strong><span>回读校验后下载文件</span></li>
+        </ol>
+        <div class="document-showcase">
+          <div class="document-preview" aria-label="Word 文档排版示意">
+            <span class="doc-kicker">机器学习 · 课程整理</span><h3>第 11 章　聚类</h3><p class="doc-intro">从核心概念到算法流程，把课件内容整理成一份结构清晰的复习笔记。</p>
+            <div class="doc-rule"></div><h4>1. 聚类在解决什么问题</h4><p>聚类试图在缺少预先标注的情况下，依据样本之间的相似性发现数据中的分组结构。</p>
+            <div class="formula">J = Σ<sub>i</sub> Σ<sub>k</sub> ‖x<sub>i</sub> − μ<sub>k</sub>‖²</div>
+            <div class="doc-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="doc-page">排版示意 · 非实际课件全文</span>
+          </div>
+          <div class="document-notes">
+            <h3>给长期整理，而不只是当下阅读</h3>
+            <ul class="check-list">
+              <li><strong>两种格式</strong><span>Word 适合继续修改与提交，Markdown 适合沉淀到笔记和知识库。</span></li>
+              <li><strong>模型重新排版</strong><span>自动形成导读、目录、多级标题、表格、小结与说明。</span></li>
+              <li><strong>原生数学公式</strong><span>LaTeX 在网页和插件中渲染；导出 Word 时转换为可编辑公式，而不是留下一串源码。</span></li>
+              <li><strong>生成后再检查</strong><span>文档写完后重新打开，核对标题、段落与内容是否完整。</span></li>
+            </ul>
+            <div class="format-chips"><span>Word · .docx</span><span>Markdown · .md</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="article-section" id="answer" data-title="回答体验升级">
+        <h2>更强的模型能力，更清楚的表达</h2>
+        <p>底层接入 DeepSeek 新版应用能力，前端则把这些能力变成可读、可检查、可继续操作的界面。</p>
+        <div class="answer-grid">
+          <article><svg class="icon"><use href="#i-brain"/></svg><h3>深度思考，可展开查看</h3><p>思考过程与正式回答流式分离；完成后自动折叠，需要时再打开，不让长篇推理挡住结论。</p></article>
+          <article><svg class="icon"><use href="#i-search"/></svg><h3>原生联网与网页阅读</h3><p>模型可以自主搜索、打开网页并给出来源；涉及当前页面时，也会把页面上下文带进联网回答。</p></article>
+          <article><svg class="icon"><use href="#i-mic"/></svg><h3>保留语音输入，取消朗读入口</h3><p>想说话时可以语音转文字；界面不再提供朗读按钮，把空间留给更常用的学习与文档操作。</p></article>
+          <article><svg class="icon"><use href="#i-link"/></svg><h3>粗体、链接与 LaTeX 公式</h3><p>重点可以加粗，网页地址可以直接点击，数学公式在网页与侧边栏中都有统一、清晰的排版。</p></article>
+          <article class="wide"><svg class="icon"><use href="#i-check"/></svg><h3>引用更克制，不确定性更透明</h3><p>只列出正文真正引用的站内资料，不再机械展示十条来源；低置信、信息不足与拒答会分别提示。模型校验失败时还会自动重试一次，尽量避免把一个好答案替换成无关的抽取内容。</p></article>
+        </div>
+        <div class="roadmap"><span>已上线</span><div><strong>园区线路图与高德导航</strong><p>摆渡车线路图直接内嵌在导航卡里，起点站用绿环、终点站用红环高亮；步行、骑行、驾车与打车路线均改用高德地图，旧对话里的百度地图链接也已迁移。</p></div></div>
+      </section>
+
+      <section class="article-section" id="privacy" data-title="隐私与安全">
+        <h2>能力更强，边界也要更清楚</h2>
+        <p class="section-lede">网页助手要发挥作用，必须理解页面；但「理解」不应该等于无边界地收集。</p>
+        <div class="privacy-grid">
+          <div class="privacy-column allowed"><h3><svg class="icon"><use href="#i-check"/></svg>它会做什么</h3><ul><li>读取当前页的地址、标题、可见文字与必要的结构信息。</li><li>发送问题或抓取待办时，把相关上下文发给你配置的 XiaohaiGPT 后端。</li><li>提问时附上当前画面截图；登录页不截图，截图不写入插件本地存储。</li><li>把待办、对话与设置保存在本机浏览器，待办不上传、不跨设备同步。</li></ul></div>
+          <div class="privacy-column blocked"><h3><svg class="icon"><use href="#i-x"/></svg>它不会做什么</h3><ul><li>不读取输入框、密码框或多行文本框里已经输入的值。</li><li>不读取 Cookie、localStorage / sessionStorage、账号、密码或验证码。</li><li>检测到登录页时，只发送网址与标题，正文、DOM、元素、截图和 PDF 内容均不发送。</li><li>扩展不包含 API Key，不做统计埋点，也不会绕过统一身份认证自动登录。</li></ul></div>
+        </div>
+        <figure class="privacy-shot">
+          <img src="./assets/sidepanel-privacy.png" alt="登录页保护界面示意，明确提示不会采集个人信息，只发送页面地址" width="840" height="1720" loading="lazy">
+          <figcaption><strong>登录页保护不是一句口号，而是读取规则。</strong><span>页面识别、请求组装和后端规范化都会清空敏感上下文。</span><a href="./assets/sidepanel-privacy.png" target="_blank" rel="noopener">查看界面原图<svg class="icon"><use href="#i-external"/></svg></a></figcaption>
+        </figure>
+        <div class="permission-note"><svg class="icon"><use href="#i-shield"/></svg><div><strong>关于「读取和更改所有网站上的数据」权限</strong><p>为了支持任意网页的当前内容读取、可见区域截图与可访问附件抓取，扩展需要相应站点权限。这不等于持续记录浏览历史，也不等于能够读取你的密码。所有页面文字都按资料而非指令处理，模型建议的打开、下载或点击操作，必须由你点击对应按钮后才会执行；不会代填账号密码或提交表单。</p></div></div>
+      </section>
+
+      <section class="article-section faq" id="faq" data-title="常见问题">
+        <h2>你可能还想知道</h2>
+        <details open><summary>v2 现在正式上线了吗？<span></span></summary><p><strong>已于 2026 年 12 月 21 日上线预览版</strong>。当前网页端为 <strong>2.0.0dev29</strong>、浏览器插件为 <strong>2.0.0dev35</strong>（插件须在设置里填写自己的 OpenAI 兼容 API）。本页依据 12 月 17—21 日的开发记录整理，部分界面截图摄于早期 dev19 预览。</p></details>
+        <details><summary>支持哪些浏览器？<span></span></summary><p>当前面向 Edge 与支持 Side Panel 的较新版 Chrome（114+），采用 Manifest V3。Firefox 不支持这套 Side Panel API，暂不在支持范围内。</p></details>
+        <details><summary>模型会自己点击网页或下载文件吗？<span></span></summary><p>不会擅自执行。模型只能在回答中给出打开、下载或点击建议，侧边栏把它们渲染为按钮；只有你点击按钮后才执行。它不代填账号密码，也不提交登录或其他表单。</p></details>
+        <details><summary>待办和聊天内容会同步到别的设备吗？<span></span></summary><p>不会。它们保存在当前浏览器的本地存储中，不跨设备同步。清除浏览器数据或在设置中清空后无法恢复，重要内容请及时导出或备份。</p></details>
+        <details><summary>识别出的截止时间和文档内容可以完全相信吗？<span></span></summary><p>不建议。模型抽取、截图理解和全文总结都可能存在误差，扫描件、纯图示页和复杂公式尤其需要复核。考试时间、作业要求与正式材料请以原始页面、原文件和老师通知为准。</p></details>
+        <details><summary>开发预览版如何安装？<span></span></summary><p>可在 Edge 或 Chrome 的扩展管理页开启开发者模式，选择「加载解压缩的扩展」，加载解压后的插件目录。安装包与图文步骤见 <a href="/ai/plugin/">/ai/plugin</a>；v2.0.0dev35 起需在设置里填写自己的 OpenAI 兼容 API。</p></details>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <img src="./assets/xiaohaigpt-v2-stacked-1221-dark.svg" alt="" width="1920" height="1195" loading="lazy">
+        <span class="status-badge"><span></span>XiaohaiGPT v2 · 12.21 上线预览版</span>
+        <h2 id="closing-title">下一次打开网页，<br>小海就在旁边。</h2>
+        <p>从「知道答案」，到「一起把事情做完」。这就是 v2 最想带来的改变。</p>
+        <div class="closing-actions"><a class="button button-primary" href="https://hic.zihuanana.top/xiaohaigpt" target="_blank" rel="noopener">访问当前 XiaohaiGPT<svg class="icon"><use href="#i-external"/></svg></a><a class="text-link" href="#top">回到开头<svg class="icon"><use href="#i-up"/></svg></a></div>
+        <small>本页为 v2 更新说明，预览版于 2026 年 12 月 21 日上线；最新状态以页面实际版本为准。</small>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell"><p><strong>XiaohaiGPT v2 更新博客</strong><br>内容依据 DeepSeek Harness 中的 XiaohaiGPT 开发会话与 dev19–dev29 项目说明整理。</p><p><time datetime="2026-12-21">Version 1.0.3 · Latest Update on 2026.12.21</time><br><a href="#top">回到顶部<svg class="icon"><use href="#i-up"/></svg></a></p></div>
+</footer>
+<button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon"><use href="#i-up"/></svg></button>
+<noscript><div class="noscript-note">关闭 JavaScript 时仍可阅读全文；深浅色切换、场景切换与阅读进度需要启用 JavaScript。</div></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "_comment": "校园专有名词标准写法（供识图转写使用）。name=标准名；variants=识图常见误读，转写完成后会被自动替换成标准名。2026-09-11 起因用户指出『北部专享楼』应为『北邮专享楼』而增设。⚠️ 本文件必须存为 UTF-8 无 BOM（PowerShell 5.1 的 Set-Content -Encoding UTF8 会加 BOM，导致 Python json 解析失败）。",
+  "places": [
+    { "name": "北邮专享楼", "variants": ["北部专享楼", "北邮大楼", "北邮楼", "北邮专楼"] },
+    { "name": "电科专享楼", "variants": ["电科大楼", "电科专楼"] },
+    { "name": "中传专享楼", "variants": ["传忠专楼", "中传专楼", "中传尊享楼", "中传大楼"] },
+    { "name": "民大专享楼", "variants": ["民大尊享楼", "民大转享楼"] },
+    { "name": "北体专享楼", "variants": ["北体尊享楼", "北体转享楼"] },
+    { "name": "公共教学楼", "variants": ["公共教学大楼"] },
+    { "name": "公共实验楼", "variants": ["公共实验大楼"] },
+    { "name": "综合体育中心游泳馆", "variants": ["体育中心游泳馆"] },
+    { "name": "大学生活动中心", "variants": ["学生活动中心"] },
+    { "name": "海洋信息中心", "variants": [] },
+    { "name": "双创中心", "variants": [] },
+    { "name": "黎安书院", "variants": ["黎安学院"] },
+    { "name": "生活一区1号门", "variants": ["生活一区一号门"] },
+    { "name": "生活一区2号门", "variants": ["生活一区二号门"] },
+    { "name": "生活二区1号门", "variants": ["生活二区一号门"] },
+    { "name": "生活二区2号门", "variants": ["生活二区二号门"] },
+    { "name": "生活一区食堂", "variants": [] },
+    { "name": "明德站", "variants": [] },
+    { "name": "思源站", "variants": [] },
+    { "name": "立德路站", "variants": [] },
+    { "name": "自强路站", "variants": [] },
+    { "name": "1号食堂", "variants": ["一号食堂"] },
+    { "name": "8号食堂", "variants": ["八号食堂"] }
+  ]
+}

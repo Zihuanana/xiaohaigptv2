@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="uuid-488f5283-14e6-47f5-836e-d777b7cb86a5" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1194.7">
+  <defs>
+    <style>
+      .uuid-404b333e-e049-4109-aa6e-a2180865980b {
+        fill: url(#uuid-693372e7-f372-443c-8b9d-ebf6ac1eef64);
+      }
+
+      .uuid-d99b0be7-17a5-4a3d-905c-99690d2ac974, .uuid-7b560a73-b3e9-4690-bde3-8cfc1e04ee84 {
+        font-family: 'GoogleSansFlex_64.060wdth_480.520wght', 'Google Sans Flex';
+        font-variation-settings: 'opsz' 18, 'wdth' 64, 'wght' 480, 'GRAD' 0, 'ROND' 0, 'slnt' 0;
+      }
+
+      .uuid-d99b0be7-17a5-4a3d-905c-99690d2ac974, .uuid-49d30ddd-64dc-4298-a3cb-299b6c02e945 {
+        font-size: 77.43px;
+      }
+
+      .uuid-7b560a73-b3e9-4690-bde3-8cfc1e04ee84 {
+        font-size: 251.91px;
+      }
+
+      .uuid-9151b197-daa2-4be7-9c83-b38ec23c0a7a {
+        letter-spacing: 0em;
+      }
+
+      .uuid-b2597061-34dc-443d-a602-34b2ac715daf {
+        letter-spacing: 0em;
+      }
+
+      .uuid-f5e696ed-5ced-4622-9482-6bdaa77002a8 {
+        letter-spacing: 0em;
+      }
+
+      .uuid-49d30ddd-64dc-4298-a3cb-299b6c02e945 {
+        font-family: OPPOSans4.0SC-Semibold, 'OPPO Sans 4.0 SC';
+        font-variation-settings: 'wght' 520;
+        font-weight: 600;
+      }
+
+      .uuid-d653ba4d-96b6-49f6-be02-47cdeac50cb4 {
+        letter-spacing: -.01em;
+      }
+
+      .uuid-6d29e200-b971-47c0-b45f-e5970b6c63a7 {
+        letter-spacing: 0em;
+      }
+    </style>
+    <linearGradient id="uuid-693372e7-f372-443c-8b9d-ebf6ac1eef64" data-name="未命名的渐变 384" x1="766.44" y1="126.52" x2="1135.48" y2="495.57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f4ff6"/>
+      <stop offset="1" stop-color="#7fbdff"/>
+    </linearGradient>
+  </defs>
+  <text class="uuid-7b560a73-b3e9-4690-bde3-8cfc1e04ee84" transform="translate(298.69 798.62)"><tspan x="0" y="0">XiaohaiG</tspan><tspan class="uuid-b2597061-34dc-443d-a602-34b2ac715daf" x="840.23" y="0">P</tspan><tspan x="959.63" y="0">T v2</tspan></text>
+  <text class="uuid-d99b0be7-17a5-4a3d-905c-99690d2ac974" transform="translate(466.06 896.01)"><tspan x="0" y="0">A Student-made LLM Q &amp; A </tspan><tspan class="uuid-f5e696ed-5ced-4622-9482-6bdaa77002a8" x="778.89" y="0">S</tspan><tspan class="uuid-d653ba4d-96b6-49f6-be02-47cdeac50cb4" x="812.92" y="0">y</tspan><tspan x="844.32" y="0">s</tspan><tspan class="uuid-9151b197-daa2-4be7-9c83-b38ec23c0a7a" x="874.29" y="0">t</tspan><tspan class="uuid-6d29e200-b971-47c0-b45f-e5970b6c63a7" x="897.75" y="0">em</tspan></text>
+  <text class="uuid-49d30ddd-64dc-4298-a3cb-299b6c02e945" transform="translate(588.983 1057.8649)"><tspan x="0" y="0">欢迎回来，小白杨们！</tspan></text>
+  <path class="uuid-404b333e-e049-4109-aa6e-a2180865980b" d="M1201.08,278.77c-4.23-10.74-13.15-31.23-28.47-54.12l-28.21,43.94c-2.13,3.32-3.11,7.25-2.79,11.18l5.98,72.88c1.02,12.37-10.51,22.01-22.51,18.83l-56.69-15.05c-4.3-1.14-8.86-.65-12.81,1.38l-58.34,29.93c-11.68,5.99-25.63-2.16-26.15-15.27l-2.48-62.6c-.19-4.72-2.23-9.17-5.67-12.4l-47.45-44.42c-9.53-8.92-6.66-24.71,5.4-29.71l55.43-22.97c3.4-1.41,6.29-3.83,8.27-6.94l34.53-54.19c6.48-10.17,20.94-11.19,28.79-2.04l40.3,47.02c2.98,3.48,7.18,5.69,11.75,6.17l50.38,5.33c-10.32-11.66-22.37-23.19-36.44-33.71-141.96-106.16-349.77-7.87-365.83,0-16.7,8.19-29.98,16.12-38.92,21.8-6.6,24.99-17.56,80.12,0,146.33,4.92,18.53,22.59,77.57,76.28,130.76,19.52,19.34,72.8,70.59,158.79,80.95,85.55,10.31,149.2-26.4,172.8-40.47,56.7-33.82,88.18-78.59,102.74-102.75C1221.35,373.74,1220.92,329.09,1201.08,278.77Z"/>
+</svg>

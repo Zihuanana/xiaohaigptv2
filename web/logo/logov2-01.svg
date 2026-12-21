@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="uuid-c26d6b8a-0f23-47cf-9ae2-b33f5e78dac8" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 301.02">
+  <defs>
+    <style>
+      .uuid-fda777dd-0c12-4ab4-b89c-1ba43a65c58f {
+        fill: url(#uuid-3eed47b8-7a64-44df-b7d4-b2f400b0ca84);
+      }
+
+      .uuid-5e02931b-4f1d-47eb-ae99-7b0eb5a73a1d {
+        font-size: 77.43px;
+      }
+
+      .uuid-5e02931b-4f1d-47eb-ae99-7b0eb5a73a1d, .uuid-cdb80d30-69e6-4c6b-b6c2-5e6f48545e28 {
+        font-family: 'GoogleSansFlex_64.060wdth_480.520wght', 'Google Sans Flex';
+        font-variation-settings: 'opsz' 18, 'wdth' 64, 'wght' 480, 'GRAD' 0, 'ROND' 0, 'slnt' 0;
+      }
+
+      .uuid-cdb80d30-69e6-4c6b-b6c2-5e6f48545e28 {
+        font-size: 251.91px;
+      }
+
+      .uuid-7b0fae5b-882f-443f-9525-511d68a33574 {
+        letter-spacing: 0em;
+      }
+
+      .uuid-3b93e44a-7805-4def-9bc3-a4872196f370 {
+        letter-spacing: 0em;
+      }
+
+      .uuid-a607a1ca-0fcb-430b-a497-18962df299d9 {
+        letter-spacing: 0em;
+      }
+
+      .uuid-19a6e3aa-d6f9-4a3c-aa56-f7669f53b2ba {
+        letter-spacing: -.01em;
+      }
+    </style>
+    <linearGradient id="uuid-3eed47b8-7a64-44df-b7d4-b2f400b0ca84" data-name="未命名的渐变 384" x1="34.29" y1="150.51" x2="346.61" y2="150.51" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f4ff6"/>
+      <stop offset="1" stop-color="#7fbdff"/>
+    </linearGradient>
+  </defs>
+  <text class="uuid-cdb80d30-69e6-4c6b-b6c2-5e6f48545e28" transform="translate(395.8 185.62)"><tspan x="0" y="0">XiaohaiG</tspan><tspan class="uuid-3b93e44a-7805-4def-9bc3-a4872196f370" x="840.23" y="0">P</tspan><tspan x="959.63" y="0">T v2</tspan></text>
+  <text class="uuid-5e02931b-4f1d-47eb-ae99-7b0eb5a73a1d" transform="translate(395.8 283.01)"><tspan x="0" y="0">A Student-made LLM Q &amp; A </tspan><tspan class="uuid-7b0fae5b-882f-443f-9525-511d68a33574" x="778.89" y="0">S</tspan><tspan class="uuid-19a6e3aa-d6f9-4a3c-aa56-f7669f53b2ba" x="812.92" y="0">y</tspan><tspan x="844.32" y="0">s</tspan><tspan class="uuid-a607a1ca-0fcb-430b-a497-18962df299d9" x="874.29" y="0">t</tspan><tspan x="897.75" y="0">em</tspan></text>
+  <path class="uuid-fda777dd-0c12-4ab4-b89c-1ba43a65c58f" d="M335.06,120.77c-2.54-6.44-7.89-18.73-17.08-32.46l-16.92,26.36c-1.28,1.99-1.87,4.34-1.68,6.7l3.59,43.72c.61,7.42-6.3,13.21-13.5,11.3l-34.01-9.03c-2.57-.69-5.31-.39-7.68.82l-35,17.96c-7,3.59-15.37-1.29-15.68-9.16l-1.49-37.55c-.11-2.83-1.33-5.5-3.4-7.44l-28.47-26.64c-5.71-5.35-3.99-14.82,3.24-17.82l33.26-13.78c2.04-.85,3.77-2.3,4.96-4.16l20.71-32.51c3.89-6.1,12.56-6.71,17.27-1.22l24.17,28.2c1.79,2.09,4.31,3.41,7.05,3.7l30.22,3.2c-6.19-7-13.42-13.91-21.85-20.22-85.16-63.68-209.81-4.73-219.45,0-10.02,4.91-17.98,9.67-23.34,13.07-3.96,15-10.54,48.06,0,87.78,2.95,11.12,13.54,46.53,45.75,78.44,11.71,11.59,43.67,42.34,95.25,48.55,51.32,6.19,89.5-15.83,103.65-24.27,34.02-20.29,52.9-47.15,61.63-61.64C347.22,177.74,346.96,150.96,335.06,120.77Z"/>
+</svg>

@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XiaohaiGPT 网页助手 · 浏览器插件下载与安装指南</title>
+<meta name="description" content="下载 XiaohaiGPT 网页助手（Edge / Chrome 侧边栏扩展）：结合当前网页回答，整理畅课 DDL 与教务考试到本机待办。v2.0.0dev35 起需在设置里填写自己的 OpenAI 兼容 API（自带 API Key），附三步安装指引、权限与隐私说明。">
+<meta name="theme-color" content="#f5f7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c1b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/ai/plugin/assets/xiaohaigpt-icon.png">
+<link rel="canonical" href="https://hic.zihuanana.top/ai/plugin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XiaohaiGPT">
+<meta property="og:title" content="XiaohaiGPT 网页助手 · 浏览器插件">
+<meta property="og:description" content="把 XiaohaiGPT 放进浏览器侧边栏：结合当前网页回答，整理畅课 DDL 与教务考试。v2.0.0dev35 起需自带 OpenAI 兼容 API Key。附三步安装指引。">
+<meta property="og:url" content="https://hic.zihuanana.top/ai/plugin/">
+<meta property="og:image" content="https://hic.zihuanana.top/ai/plugin/assets/sidepanel-todos.png">
+<link rel="preload" href="/ai/plugin/assets/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ai/plugin/assets/fonts/OppoSans-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ai/plugin/assets/style.css">
+<script src="/ai/plugin/assets/plugin.js" defer></script>
+<style>
+  .byok-note { margin: 24px 0 8px; padding: 16px 20px; border: 1px solid rgba(245,158,11,.38); background: rgba(245,158,11,.08); border-radius: 14px; line-height: 1.75; font-size: 14px; color: var(--text, inherit); }
+  .byok-note strong { display: block; margin-bottom: 4px; }
+  .byok-note p { margin: 0; }
+</style>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-9 9M18 13v6H5V6h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.3 9-8 11-4.7-2-8-6-8-11V5z"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3m-8 3h3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/><path d="M8.5 14.5h7m-7 3h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 7 4 3v2H6v-2l4-3z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.12-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.12 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01A1.7 1.7 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="XiaohaiGPT 网页助手 · 回到页面顶部">
+      <img class="brand-logo logo-light" src="/ai/plugin/assets/xiaohaigpt-v2-logo-1221.svg" alt="XiaohaiGPT" width="1862" height="301">
+      <img class="brand-logo logo-dark" src="/ai/plugin/assets/xiaohaigpt-v2-logo-1221-dark.svg" alt="XiaohaiGPT" width="1862" height="301">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-tag">网页助手</span>
+    </a>
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#install">安装步骤</a>
+      <a href="#features">它能做什么</a>
+      <a href="#privacy">隐私与权限</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-link" href="/xiaohaigpt">回到 XiaohaiGPT</a>
+      <a class="header-download" href="/ai/plugin/xiaohaigpt-extension-v2.0.0dev35.zip" download="xiaohaigpt-extension-v2.0.0dev35.zip">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        <span class="dl-long">下载插件</span><span class="dl-short">下载</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>XiaohaiGPT 网页助手 · 浏览器插件</span>
+          <span class="hero-eyebrow-ver">v2.0.0dev35</span>
+        </p>
+        <h1 id="hero-title">把 XiaohaiGPT，<br>装进<span class="grad">浏览器侧边栏</span>。</h1>
+        <p class="hero-lede">在任意网页开一个侧边栏：<strong>结合当前页面回答</strong>，把<strong>畅课 DDL 与教务考试</strong>收进本机待办。正式版只连接<strong>你自己填写的 OpenAI 兼容 API</strong>。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-hero" href="/ai/plugin/xiaohaigpt-extension-v2.0.0dev35.zip" download="xiaohaigpt-extension-v2.0.0dev35.zip">
+            <span class="btn-ic" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
+            <span>下载插件（Edge / Chrome）</span>
+          </a>
+          <a class="btn btn-ghost" href="#install">
+            <span>看三步安装</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          </a>
+        </div>
+        <p class="hero-meta">
+          <span>版本 <strong>v2.0.0dev35</strong></span>
+          <span>约 5.9 MB</span>
+          <span>免费 · 需自带 API Key</span>
+          <span class="hero-meta-preview">开发者预览版（未上架商店）</span>
+        </p>
+        <p class="hero-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>未上架 Edge 商店：下载后需要开启「开发人员模式」，按下方步骤加载解压缩的扩展。不用命令行，约 3 分钟。</span>
+        </p>
+        <p class="hero-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span><strong>v2.0.0dev35 起必须自带 API：</strong>不再使用作者默认后端；装好后在侧边栏「设置 → 自带 API（必填）」填写自己的 OpenAI 兼容接口（Base URL、API Key、模型名）才能开始问答。</span>
+        </p>
+        <p class="hero-links">
+          <a href="/xiaohaigptv2">查看 v2 更新内容 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="/xiaohaigpt">回到 XiaohaiGPT <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <figure class="browser-mock" aria-hidden="true">
+          <div class="hw-chrome">
+            <span class="hw-dots"><i></i><i></i><i></i></span>
+            <div class="hw-addr">
+              <svg class="icon"><use href="#i-lock"/></svg>
+              <span>courses.cuc.edu.cn/todo</span>
+            </div>
+            <div class="hw-tools">
+              <span class="hw-tool-ext"><svg class="icon"><use href="#i-puzzle"/></svg></span>
+              <span class="hw-tool-pinned"><img src="/ai/plugin/assets/xiaohaigpt-icon.png" alt="" width="20" height="20"></span>
+            </div>
+          </div>
+          <div class="hw-body">
+            <div class="hw-page">
+              <div class="hw-page-top">
+                <span class="hw-course-logo">畅</span>
+                <strong>畅课</strong>
+                <span class="hw-page-crumb">学习空间 / 我的待办</span>
+              </div>
+              <div class="hw-page-h"><span>我的待办</span><span class="hw-page-pill">2026 秋</span></div>
+              <div class="hw-page-sub">高等数学（上） · 本周</div>
+              <div class="hw-todo">
+                <span class="hw-todo-dot"></span>
+                <div><strong>第三章习题</strong><small>截止 12-20 23:59</small></div>
+                <span class="hw-todo-badge">DDL</span>
+              </div>
+              <div class="hw-todo">
+                <span class="hw-todo-dot"></span>
+                <div><strong>实验报告二</strong><small>截止 12-22 18:00</small></div>
+                <span class="hw-todo-badge">DDL</span>
+              </div>
+              <div class="hw-todo">
+                <span class="hw-todo-dot exam"></span>
+                <div><strong>期末考试</strong><small>2027-01-05 09:00 · 教 A302</small></div>
+                <span class="hw-todo-badge exam">考试</span>
+              </div>
+              <div class="hw-page-foot"><span></span><span></span><span></span></div>
+            </div>
+            <aside class="hw-side">
+              <div class="hw-side-head">
+                <img src="/ai/plugin/assets/xiaohaigpt-icon.png" alt="" width="30" height="30">
+                <div><strong>XiaohaiGPT <em>网页助手</em></strong><small>看懂眼前的页面，再回答你</small></div>
+                <span class="hw-status"></span>
+              </div>
+              <div class="hw-context">
+                <span><i></i>当前页面 · 已读取 211 字 · 15 元素</span>
+                <strong>畅课 · 我的待办</strong>
+              </div>
+              <div class="hw-q">这个页面上的作业什么时候截止？</div>
+              <div class="hw-a">
+                <p>按你页面上的「我的待办」，最近有三件事：</p>
+                <div class="hw-item"><span class="hw-kind">DDL</span><div><strong>第三章习题</strong><small>2026-12-20 23:59 · 剩余 3 天</small></div></div>
+                <div class="hw-item"><span class="hw-kind">DDL</span><div><strong>实验报告二</strong><small>2026-12-22 18:00 · 剩余 4 天</small></div></div>
+                <div class="hw-item"><span class="hw-kind exam">考试</span><div><strong>期末考试</strong><small>2027-01-05 09:00 · 教 A302</small></div></div>
+                <p class="hw-source">来源：畅课 · 我的待办</p>
+              </div>
+              <div class="hw-input"><span>问问小海：这个页面怎么操作？</span><i><svg class="icon"><use href="#i-arrow-up"/></svg></i></div>
+            </aside>
+          </div>
+        </figure>
+        <span class="float-chip chip-read" aria-hidden="true"><span class="pulse"></span>当前页面已读取 <strong>211 字 · 15 元素</strong></span>
+        <span class="float-chip chip-lock" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg>登录页不采集 · 只发网址与标题</span>
+        <p class="mock-caption">界面示意 · 内容与数据为示例</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ INSTALL -->
+  <section class="section section-install" id="install" aria-labelledby="install-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">01</span>安装指引<span class="eyebrow-sep">/</span>Edge 主路径</p>
+        <h2 id="install-title">三步装好，<span class="grad nowrap">再点一下打开</span>。</h2>
+        <p class="lead">插件还没上架 Edge 商店，所以要手动加载一次。不用命令行；跟着 01–04 做，约 3 分钟就能装好，随后到设置里填写自己的 API 即可使用。</p>
+        <ul class="quick-facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Edge / Chrome 桌面版</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>不用命令行</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>约 3 分钟</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>免费 · 自带 API Key</li>
+        </ul>
+      </header>
+
+      <ol class="steps">
+        <!-- STEP 1 -->
+        <li class="step">
+          <div class="step-copy">
+            <div class="step-head"><span class="step-num">01</span><h3>下载 zip，解压成文件夹</h3></div>
+            <ol class="step-list">
+              <li>点页面上的下载按钮，把 <code>xiaohaigpt-extension-v2.0.0dev35.zip</code> 保存到电脑（默认在「下载」文件夹）。</li>
+              <li>找到这个 zip，<strong>右键</strong> → 选「全部解压缩…」或「解压到当前文件夹」。Windows 11 没看到这一项时，先点「显示更多选项」。</li>
+              <li>打开解压出来的文件夹，确认里面<strong>直接就能看到</strong> <code>manifest.json</code>、<code>popup.html</code>、<code>icons</code>、<code>fonts</code> 等文件。这个直接包含 <code>manifest.json</code> 的文件夹，就是下一步要选的文件夹。</li>
+            </ol>
+            <p class="note note-warn">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <span><strong>必须解压，不能直接把 zip 拖进浏览器。</strong>如果解压后外面还套着一层同名文件夹，就再点进去一层，直到看见 <code>manifest.json</code> 为止。</span>
+            </p>
+          </div>
+          <div class="step-visual">
+            <div class="diagram dg-unzip" aria-hidden="true">
+              <div class="dg-zip">
+                <span class="dg-fileicon">ZIP</span>
+                <div><strong>xiaohaigpt-extension-v2.0.0dev35.zip</strong><small>约 5.9 MB · 已下载</small></div>
+              </div>
+              <div class="dg-menu">
+                <span class="dg-menu-label">右键菜单（示意）</span>
+                <div class="dg-menu-row">打开</div>
+                <div class="dg-menu-row">全部解压缩…</div>
+                <div class="dg-menu-row on"><span>解压到当前文件夹</span><span class="dg-menu-tag">← 选它</span></div>
+              </div>
+              <div class="dg-arrow"><svg class="icon"><use href="#i-arrow-down"/></svg></div>
+              <div class="dg-folder">
+                <div class="dg-folder-head"><svg class="icon"><use href="#i-folder"/></svg><span>xiaohaigpt-extension-v2.0.0dev35</span></div>
+                <div class="dg-files">
+                  <span class="manifest">manifest.json</span><span>popup.html</span><span>popup.js</span><span>background.js</span><span>popup.css</span><span>icons/</span><span>fonts/</span><span>README.md</span>
+                </div>
+                <p class="dg-callout"><span>✓</span> 直接包含 <code>manifest.json</code> 的这一层</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- STEP 2 -->
+        <li class="step">
+          <div class="step-copy">
+            <div class="step-head"><span class="step-num">02</span><h3>打开扩展页，<br class="only-mobile">开启开发人员模式</h3></div>
+            <ol class="step-list">
+              <li>在 Edge 地址栏输入 <code>edge://extensions</code> 并回车；Chrome 则输入 <code>chrome://extensions</code>（两者步骤几乎一样）。</li>
+              <li>Edge 打开页面<strong>左下角</strong>的「开发人员模式」开关；Chrome 在<strong>右上角</strong>打开「开发者模式」。</li>
+              <li>开关打开后，页面上会出现「加载解压缩的扩展」（Chrome 叫「加载已解压的扩展程序」）等按钮，继续下一步。</li>
+            </ol>
+            <div class="code-pair">
+              <div class="code-row">
+                <span class="code-os">Edge</span><code>edge://extensions</code>
+                <button class="copy-btn" type="button" data-copy="edge://extensions" aria-label="复制 Edge 扩展页地址"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+              </div>
+              <div class="code-row">
+                <span class="code-os">Chrome</span><code>chrome://extensions</code>
+                <button class="copy-btn" type="button" data-copy="chrome://extensions" aria-label="复制 Chrome 扩展页地址"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
+              </div>
+            </div>
+            <p class="note note-blue">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <span>地址栏可能不允许直接粘贴 <code>edge://</code>。如果粘贴没有反应，请手动输入；输完按回车。</span>
+            </p>
+          </div>
+          <div class="step-visual">
+            <div class="diagram dg-ext" aria-hidden="true">
+              <div class="dg-addr"><svg class="icon"><use href="#i-lock"/></svg><span>edge://extensions</span><span class="dg-caret"></span></div>
+              <div class="dg-extpage">
+                <div class="dg-extside">
+                  <strong>扩展</strong>
+                  <span class="dg-sideitem on">已安装的扩展</span>
+                  <span class="dg-sideitem">扩展商店</span>
+                  <div class="dg-toggle"><span>开发人员模式</span><i class="dg-switch on"></i></div>
+                </div>
+                <div class="dg-extmain">
+                  <div class="dg-exttop"><strong>扩展</strong><span class="dg-btn dg-btn-blue">加载解压缩的扩展</span></div>
+                  <div class="dg-extempty">
+                    <span class="dg-extempty-tile"></span>
+                    <span>加载后会在这里看到「XiaohaiGPT 网页助手」</span>
+                  </div>
+                </div>
+              </div>
+              <p class="dg-anno"><span class="dg-anno-dot"></span>打开开关后，「加载解压缩的扩展」才会出现</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- STEP 3 -->
+        <li class="step">
+          <div class="step-copy">
+            <div class="step-head"><span class="step-num">03</span><h3>加载解压缩的扩展</h3></div>
+            <ol class="step-list">
+              <li>点「加载解压缩的扩展」（Chrome：「加载已解压的扩展程序」）。</li>
+              <li>在弹出的窗口里找到第 1 步解压出的文件夹，<strong>选中文件夹本身</strong>，点「选择文件夹」。</li>
+              <li>成功后扩展列表里会出现蓝色图标的「XiaohaiGPT 网页助手」，版本 <code>v2.0.0dev35</code>（卡片上也可能显示为 <code>2.0.0.21</code>），开关保持开启。</li>
+            </ol>
+            <p class="note note-warn">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <span>如果提示「清单文件缺失或不可读取」，通常是层级选错了：回到第 1 步，选<strong>直接包含 <code>manifest.json</code> 的那一层文件夹</strong>，不要选 zip，也不要选文件夹里面的单个文件。</span>
+            </p>
+          </div>
+          <div class="step-visual">
+            <div class="diagram dg-pick" aria-hidden="true">
+              <div class="dg-topbtn"><span class="dg-btn dg-btn-blue"><svg class="icon"><use href="#i-download"/></svg>加载解压缩的扩展</span><span class="dg-topbtn-hint">Chrome：加载已解压的扩展程序</span></div>
+              <div class="dg-picker">
+                <div class="dg-picker-head"><span>选择文件夹</span><span class="dg-picker-path">下载 › xiaohaigpt-extension-v2.0.0dev35</span></div>
+                <div class="dg-picker-body">
+                  <div class="dg-folder-item on">
+                    <svg class="icon"><use href="#i-folder"/></svg>
+                    <div><strong>xiaohaigpt-extension-v2.0.0dev35</strong><small>manifest.json · popup.html · icons · fonts</small></div>
+                    <span class="dg-radio">✓ 选中</span>
+                  </div>
+                </div>
+                <div class="dg-picker-foot"><span class="dg-btn dg-btn-ghost">取消</span><span class="dg-btn dg-btn-blue">选择文件夹</span></div>
+              </div>
+              <div class="dg-success">
+                <img src="/ai/plugin/assets/xiaohaigpt-icon.png" width="28" height="28" alt="">
+                <div><strong>XiaohaiGPT 网页助手</strong><small>2.0.0dev35 · 已启用</small></div>
+                <span class="dg-ok">✓ 已加载</span>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- STEP 4 -->
+        <li class="step">
+          <div class="step-copy">
+            <div class="step-head"><span class="step-num">04</span><h3>固定图标，<br class="only-mobile">点一下打开侧边栏</h3></div>
+            <ol class="step-list">
+              <li>点浏览器工具栏上的<strong>拼图图标「扩展」</strong>，找到「XiaohaiGPT 网页助手」，点它旁边的图钉 /「显示」把它固定到工具栏。</li>
+              <li>点工具栏上的<strong>蓝色 XiaohaiGPT 图标</strong>——侧边栏会在浏览器右侧打开（不是弹窗）。</li>
+              <li>如果没有自动出现：再点拼图图标 → 在「XiaohaiGPT 网页助手」旁选「在边栏中打开 XiaohaiGPT 网页助手」（部分版本叫「打开边栏」）；也可以在扩展管理页点「重新加载」后再点一次图标。</li>
+              <li>打开任意网页（例如畅课）→ 点侧边栏顶部「重新读取」→ 直接提问，或切到「DDL / 考试」抓取待办。</li>
+            </ol>
+            <p class="note note-blue">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <span>侧边栏切换网页时不会关闭。如果换页后还显示旧页面，点一下「重新读取」，或稍等 1–2 秒让它自己刷新。</span>
+            </p>
+          </div>
+          <div class="step-visual">
+            <div class="diagram dg-open" aria-hidden="true">
+              <div class="dg-toolbar">
+                <div class="dg-tb-nav"><i></i><i></i><i class="refresh"></i></div>
+                <div class="dg-tb-addr"><svg class="icon"><use href="#i-lock"/></svg><span>courses.cuc.edu.cn/todo</span></div>
+                <div class="dg-tb-tools">
+                  <span class="dg-tb-puzzle"><svg class="icon"><use href="#i-puzzle"/></svg></span>
+                  <span class="dg-tb-icon"><img src="/ai/plugin/assets/xiaohaigpt-icon.png" width="22" height="22" alt=""><i>✓</i></span>
+                </div>
+              </div>
+              <div class="dg-extmenu">
+                <div class="dg-extmenu-title"><span>扩展</span><small>点拼图图标打开</small></div>
+                <div class="dg-extmenu-item">
+                  <img src="/ai/plugin/assets/xiaohaigpt-icon.png" width="26" height="26" alt="">
+                  <div><strong>XiaohaiGPT 网页助手</strong><small>在边栏中打开</small></div>
+                  <span class="dg-pinbtn"><svg class="icon"><use href="#i-pin"/></svg></span>
+                </div>
+              </div>
+              <div class="dg-downarrow"><svg class="icon"><use href="#i-arrow-down"/></svg><span>点蓝色图标</span></div>
+              <div class="dg-panel">
+                <div class="dg-panel-head"><img src="/ai/plugin/assets/xiaohaigpt-icon.png" width="24" height="24" alt=""><strong>XiaohaiGPT 网页助手</strong><span class="dg-dot"></span></div>
+                <div class="dg-panel-body">
+                  <span class="dg-skel long"></span><span class="dg-skel"></span><span class="dg-skel short"></span>
+                  <span class="dg-panel-note">侧边栏在浏览器右侧打开</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <p class="diagram-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>以上为操作位置示意；不同 Edge / Chrome 版本的文字与位置可能略有差异，以你屏幕上的实际界面为准。</p>
+
+      <!-- Chrome alternative -->
+      <details class="browser-alt">
+        <summary>
+          <span class="browser-alt-badge" aria-hidden="true">C</span>
+          <span class="browser-alt-title">用 Chrome？步骤几乎一样，只差这几处</span>
+          <span class="browser-alt-hint">展开对照</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="browser-alt-body">
+          <p>Chrome 同样支持 Side Panel（需要较新的版本，建议 114 及以上）。把上面步骤里的 Edge 换成 Chrome，只是地址和按钮名称不同：</p>
+          <div class="compare-grid">
+            <div class="compare-row"><span>扩展管理页</span><div><code>edge://extensions</code> → <code>chrome://extensions</code></div></div>
+            <div class="compare-row"><span>开发人员模式</span><div>Edge 在左下角，叫「开发人员模式」；Chrome 在右上角，叫「开发者模式」。</div></div>
+            <div class="compare-row"><span>加载按钮</span><div>Edge 叫「加载解压缩的扩展」；Chrome 叫「加载已解压的扩展程序」。</div></div>
+            <div class="compare-row"><span>固定与打开</span><div>点拼图图标 → 把扩展固定到工具栏 → 点蓝色图标；Chrome 同样会在右侧打开侧边栏。</div></div>
+          </div>
+          <p class="browser-alt-fine">如果 Chrome 点图标没有打开侧边栏，请先升级 Chrome；再到扩展的「详情」里确认「站点访问权限」已允许。</p>
+        </div>
+      </details>
+
+      <!-- After install -->
+      <div class="after-grid">
+        <article class="after-card">
+          <span class="after-icon" aria-hidden="true"><svg class="icon"><use href="#i-gear"/></svg></span>
+          <h3>装好后第一步：填自己的 API</h3>
+          <p>v2.0.0dev35 起，插件<strong>必须使用你自己的 OpenAI 兼容 API</strong>，不再连接作者的后端。点侧边栏右上角齿轮，在「<strong>自带 API（必填）</strong>」里填好三项后点「保存自带 API」：</p>
+          <ul class="tag-list" aria-label="自带 API 必填项">
+            <li>接口地址 Base URL</li><li>API Key（只存在本机）</li><li>模型名</li>
+          </ul>
+          <p class="after-fine">例：接口地址 <code>https://api.deepseek.com</code>，模型 <code>deepseek-chat</code>。Key 只保存在本机 <code>chrome.storage.local</code>，只会发送给你填写的这个接口。未填写时发送问题或抓取待办会提示你先去设置。</p>
+          <p class="after-fine">网页版默认仍走本站后端；但如果在插件里填了自带 API，网页版 XiaohaiGPT 也会改用你的 API（经扩展后台代理）。</p>
+        </article>
+
+        <article class="after-card">
+          <span class="after-icon after-icon-amber" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <h3>启动提示，请选「保留」</h3>
+          <p>Edge 每次启动时若提示「已停用开发人员模式扩展」或「禁用开发人员模式扩展」，选<strong>「保留」/「仍要保留」</strong>，不要点禁用。</p>
+          <p class="after-fine">万一误点了禁用：回到 <code>edge://extensions</code> → 打开「开发人员模式」→ 打开扩展的开关 → 点「重新加载」↻ 即可恢复。</p>
+        </article>
+
+        <article class="after-card">
+          <span class="after-icon" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
+          <h3>以后这样更新</h3>
+          <p>下载新版 zip → 解压并<strong>覆盖原文件夹</strong> → 到 <code>edge://extensions</code> 找到「XiaohaiGPT 网页助手」→ 点「重新加载」↻。</p>
+          <p class="after-fine">不要同时加载旧版和新版两个文件夹，否则会出现两个同名图标，反而分不清该点哪一个。</p>
+        </article>
+      </div>
+
+      <div class="success-band">
+        <div class="success-intro">
+          <span class="after-icon after-icon-green" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          <div><h3>怎么确认装好了？</h3><p>对一下这三项，全中就可以开始用了。</p></div>
+        </div>
+        <ol class="success-list">
+          <li><span class="tick">1</span><span>扩展管理页出现「XiaohaiGPT 网页助手」，开关开启，没有红色错误提示。</span></li>
+          <li><span class="tick">2</span><span>点工具栏上的蓝色图标，浏览器右侧打开 XiaohaiGPT 侧边栏。</span></li>
+          <li><span class="tick">3</span><span>在设置里填好自带 API 后，打开任意网页，侧边栏顶部显示「已读取」；发送问题能正常收到回答。</span></li>
+        </ol>
+      </div>
+
+      <p class="install-help">卡在某一步了？<a href="#faq">先看常见问题 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ FEATURES -->
+  <section class="section section-features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">02</span>它能做什么</p>
+        <h2 id="features-title">不止回答问题，<br>还看得懂<br class="only-mobile">你<span class="grad">正在看的页面</span>。</h2>
+        <p class="lead">v2 的小海不只待在聊天框里。它会读当前页面、结合页面回答，把课程事项收进本机待办；每一步都留给你确认。</p>
+      </header>
+
+      <div class="byok-note">
+        <strong>自带 API（BYOK）模式说明</strong>
+        <p>v2.0.0dev35 起，插件强制填写自己的 OpenAI 兼容 API。依赖作者默认后端的<strong>PDF 全文、页面截图、Word / Markdown 导出、对话列表同步</strong>已停用；页面 HTML / 文字 / 控件结构读取、问答、畅课待办与教务考试识别仍然可用。</p>
+      </div>
+
+      <div class="feature-grid">
+        <!-- Feature 1 -->
+        <article class="feature">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg>页面感知 · 问答</p>
+            <h3>当前页面，就是它的上下文</h3>
+            <p>不止读可见文字：清洗后的 HTML、按钮与链接清单、可见文字会一起带上。问「这个页面怎么操作」「这页讲了什么」，它能结合当前页面直接指给你看。</p>
+            <ul class="tag-list" aria-label="页面感知特性">
+              <li>可见文字 20,000 字</li><li>HTML + 结构元素</li><li>登录页保护</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="feature-stage fv-chat" aria-hidden="true">
+              <div class="mini-pdf">
+                <span class="mini-pdf-ic"><svg class="icon"><use href="#i-page"/></svg></span>
+                <div><strong>当前页面 · 课程平台</strong><small>可见文字 211 字 · 15 个元素 · 已读取</small></div>
+                <span class="mini-pdf-tag">当前页</span>
+              </div>
+              <div class="mini-q">这个页面上的作业怎么交？</div>
+              <div class="mini-a">
+                <div class="mini-a-head"><span class="ai-mark"><svg class="icon"><use href="#i-spark"/></svg></span><strong>小海</strong><span>已读取当前页面</span></div>
+                <div class="mini-lines">
+                  <span><i>01</i>点开「作业」入口</span>
+                  <span><i>02</i>选择要提交的文件</span>
+                  <span><i>03</i>上传后确认提交</span>
+                </div>
+                <div class="mini-actions"><span>点这里打开</span><span>继续追问</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="feature">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>畅课 · 教务 · 本机待办</p>
+            <h3>作业与考试，收进同一张清单</h3>
+            <p>在畅课待办页点「自动识别」，把 DDL 一次抓全；教务系统的考试安排也能变成同一种待办。倒计时、完成勾选、来源链接、工具栏未完成徽标都在；重复抓取按独立 ID 去重，不会越抓越多。</p>
+            <ul class="tag-list" aria-label="待办特性">
+              <li>DDL + 考试</li><li>倒计时 / 勾选</li><li>只存本机</li>
+            </ul>
+            <p class="feature-fine">识别结果可能受页面影响，重要时间请以原页面与老师通知为准。</p>
+          </div>
+          <div class="feature-visual">
+            <div class="feature-stage shot-stage">
+              <a class="shot-crop" href="/ai/plugin/assets/sidepanel-todos.png" target="_blank" rel="noopener" aria-label="查看 DDL 与考试待办侧边栏完整截图（新窗口打开）">
+                <img src="/ai/plugin/assets/sidepanel-todos.png" alt="XiaohaiGPT 侧边栏的 DDL 与考试待办界面：高等数学第三章习题、实验报告二和期末考试，带倒计时与来源链接" width="840" height="1720">
+                <span class="shot-zoom"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>查看原图</span>
+              </a>
+              <div class="shot-notes">
+                <span class="mini-pill"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>按独立 ID 去重</span>
+                <span class="mini-pill"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>倒计时 / 来源链接</span>
+                <span class="mini-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><code>chrome.storage.local</code> · 不上传</span>
+                <p class="shot-fine">真实界面截图 · 420px 宽侧栏，点击左侧看大图</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Feature 4 -->
+        <article class="feature">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>可控动作 · 隐私保护</p>
+            <h3>能力很强，但每一步都由你点头</h3>
+            <p>识别到登录页时，正文、HTML、元素与截图全部不读、不发送，只带上网址和标题；输入框里已经打好的内容、密码、Cookie 一律不碰。模型建议的打开、下载、点击只是按钮——你点了才执行，绝不代填账号密码或提交表单。</p>
+            <ul class="tag-list" aria-label="隐私保护特性">
+              <li>登录页不读</li><li>不读密码 / Cookie</li><li>点击才执行</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="feature-stage shot-stage">
+              <a class="shot-crop" href="/ai/plugin/assets/sidepanel-privacy.png" target="_blank" rel="noopener" aria-label="查看登录页保护界面完整截图（新窗口打开）">
+                <img src="/ai/plugin/assets/sidepanel-privacy.png" alt="XiaohaiGPT 侧边栏在统一身份认证登录页显示「登录页 · 已保护」，页面文字不会发送，只发送页面地址" width="840" height="1720">
+                <span class="shot-zoom"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>查看原图</span>
+              </a>
+              <div class="shot-notes">
+                <span class="mini-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>登录页 · 已保护</span>
+                <span class="mini-pill"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>只发送网址与标题</span>
+                <span class="mini-pill"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>不截图 · 不读正文</span>
+                <p class="shot-fine">真实界面截图 · 点击左侧看大图</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PRIVACY -->
+  <section class="section section-privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">03</span>隐私与权限</p>
+        <h2 id="privacy-title">要读懂网页，<br>但不越过<span class="grad">你的边界</span>。</h2>
+        <p class="lead">网页助手必须读取你正在看的页面，这一点我们说得直白；但「能读」和「随便读」是两回事。下面是它在什么时机读什么、绝不碰什么，以及浏览器那行权限提示到底是什么意思。</p>
+      </header>
+
+      <div class="policy-grid">
+        <div class="policy-card policy-yes">
+          <h3><span class="policy-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>它会读取 / 做什么</h3>
+          <ul>
+            <li>只在打开侧边栏、点击发送或抓取时，读取当前标签页的地址、标题、可见文字、清洗后的 HTML 与控件清单（链接、按钮、输入框标签、标题）。</li>
+            <li>把待办、对话与设置保存在当前浏览器本机（<code>chrome.storage.local</code>）。</li>
+            <li>模型建议的打开、下载、点击，只在你点击对应按钮后执行（最多 3 条建议）。</li>
+          </ul>
+        </div>
+        <div class="policy-card policy-no">
+          <h3><span class="policy-ico" aria-hidden="true"><svg class="icon"><use href="#i-x"/></svg></span>它绝不读取 / 做什么</h3>
+          <ul>
+            <li>不读取输入框、多行文本框或密码框里已经输入的内容；HTML 快照会删除 <code>value</code>、<code>on*</code> 事件并清空文本框文本。</li>
+            <li>不读取 Cookie、localStorage / sessionStorage、账号、密码或验证码。</li>
+            <li>不记录浏览历史，不做统计埋点，不加载第三方脚本。</li>
+            <li>检测到登录页时，正文、选中文字、HTML、元素、截图与 PDF 全部清空，只发送网址与标题。</li>
+            <li>不自动点击、不自动下载、不自动提交表单，也不绕过统一身份认证；扩展不内置任何 API Key，只使用你自己填写并保存在本机的 Key。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="perm-banner">
+        <div class="perm-banner-glow" aria-hidden="true"></div>
+        <span class="perm-ico" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+        <div class="perm-banner-copy">
+          <p class="perm-kicker">关于浏览器的权限提示</p>
+          <h3>「读取和更改所有网站上的数据」是什么意思？</h3>
+          <p>这是浏览器对「全站访问权限（<code>&lt;all_urls&gt;</code>）」的统一措辞，也是安装时最容易被吓到的一行字。它对应三类用途：<strong>读取当前页面内容</strong>、<strong>抓取当前画面截图</strong>、<strong>读取你打开的 PDF 等可访问附件</strong>。当前 v2.0.0dev35 强制自带 API 模式下，截图与 PDF 全文读取已停用，实际只发送页面文字与结构。</p>
+          <p>扩展没有常驻的 content script：只有你点开侧边栏、发送问题或点击抓取时，才会读取当前标签页。它不会在后台记录你的浏览历史，也不会读取 Cookie 或密码。</p>
+          <p>至于「更改」：只在你点击回答下方的建议按钮时，才会打开链接、下载附件，或点击当前页面上的某个按钮。它不会代填账号密码，也不会提交任何表单。</p>
+        </div>
+      </div>
+
+      <div class="perm-grid">
+        <div class="perm-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>权限逐项说明</h3>
+          <dl class="perm-dl">
+            <div><dt><code>storage</code></dt><dd>保存待办、对话、会话与设置到 <code>chrome.storage.local</code>；不上传、不同步。</dd></div>
+            <div><dt><code>activeTab</code><br><code>scripting</code></dt><dd>在你打开侧边栏或点击抓取时，一次性注入读取函数；没有常驻内容脚本。</dd></div>
+            <div><dt><code>sidePanel</code></dt><dd>在 Edge / Chrome 右侧打开侧边栏，而不是弹窗。</dd></div>
+            <div><dt><code>downloads</code></dt><dd>只在你点击「下载附件」建议时下载文件；绝不自动下载。</dd></div>
+            <div><dt>站点权限<br><code>&lt;all_urls&gt;</code></dt><dd>读取任意网页的页面文字与结构；权限里也保留了截图 / PDF 附件能力，但当前自带 API 版不发送截图与 PDF 全文。同时覆盖 <code>*.cuc.edu.cn</code> 的畅课与教务。浏览器因此显示「读取和更改所有网站上的数据」。</dd></div>
+            <div><dt><code>hic.zihuanana.top</code></dt><dd>保留给网页版共享与开发调试的 host 权限；自带 API 模式下插件问答不会请求这个地址，只会请求你在设置里填写的 API 接口。</dd></div>
+          </dl>
+        </div>
+
+        <div class="perm-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-page"/></svg>数据怎么流动</h3>
+          <ul class="flow-list">
+            <li><span class="flow-dot" aria-hidden="true"></span><div><strong>只在点击时发送。</strong>点击「发送」或「抓取」时，问题与页面上下文才发往<strong>你在设置里填写的 API 接口</strong>（OpenAI 兼容），用于本次回答 / 识别，不经过本站或其它第三方。</div></li>
+            <li><span class="flow-dot" aria-hidden="true"></span><div><strong>自带 API 模式不发送截图。</strong>页面截图、PDF 全文、Word / Markdown 导出依赖作者默认后端，v2.0.0dev35 已停用；这些内容不会发送到你的 API。</div></li>
+            <li><span class="flow-dot" aria-hidden="true"></span><div><strong>待办只存本机。</strong>待办、对话记录与设置保存在当前浏览器，不上传、不跨设备同步。</div></li>
+            <li><span class="flow-dot" aria-hidden="true"></span><div><strong>Key 只存本机、无埋点。</strong>你自己填的 API Key 只保存在 <code>chrome.storage.local</code>；扩展不内置任何密钥，不加载第三方脚本，不做统计。</div></li>
+            <li><span class="flow-dot" aria-hidden="true"></span><div><strong>随时清空。</strong>设置 → 清空对话记录；待办页 → 清空全部；或在扩展管理页直接移除扩展。</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="privacy-foot"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>本说明对应插件 v2.0.0dev35 的 manifest 与源码行为。若后续版本新增权限或改变数据用途，我们会同步更新在这个页面。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-layout">
+      <header class="faq-head">
+        <p class="eyebrow"><span class="eyebrow-num">04</span>常见问题</p>
+        <h2 id="faq-title">你可能还想问</h2>
+        <p class="lead">装不上、打不开、不敢用？先在这里找找答案。大部分问题都是「选错文件夹」或「浏览器版本太旧」。</p>
+        <div class="faq-aside">
+          <span class="faq-aside-ico" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+          <div><strong>还没解决？</strong><p>回到<a href="#install">安装步骤</a>逐条对照，或先确认 Edge / Chrome 已更新到较新版本（Side Panel 需要 Chromium 114+）。</p></div>
+        </div>
+      </header>
+
+      <div class="faq-list">
+        <details open>
+          <summary>点图标没有侧边栏，或者点了没反应？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>先到 <code>edge://extensions</code> 确认「XiaohaiGPT 网页助手」的开关是开启的、没有红色错误提示；然后点卡片上的「重新加载」↻，再回到工具栏点一次蓝色图标。</p>
+            <p>如果图标不见了：点工具栏的拼图图标「扩展」→ 找到「XiaohaiGPT 网页助手」→ 先把它固定到工具栏。仍然没有侧边栏时，在扩展菜单里选「在边栏中打开 XiaohaiGPT 网页助手」（部分版本叫「打开边栏」）。</p>
+            <p>还不行就检查浏览器版本：Side Panel 需要较新的 Chromium 内核（Edge / Chrome 114+），请先升级。Firefox 不支持这套侧边栏机制。另外，<code>edge://</code>、<code>chrome://</code> 页面无法被读取，请打开一个普通 https 网页再点图标。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>提示「已停用开发人员模式扩展」或「不安全」，怎么办？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>这是正常提示：插件还没上架 Edge 商店，是由你本地加载的开发者扩展，所以 Edge 每次启动都会提醒。选<strong>「保留」或「仍要保留」</strong>，不要点「禁用」或「移除」。</p>
+            <p>如果已经被停用：打开 <code>edge://extensions</code> → 打开「开发人员模式」→ 把扩展的开关重新打开 → 点「重新加载」↻。如果扩展卡片不见了，按安装步骤重新选择那个含 <code>manifest.json</code> 的文件夹。</p>
+            <p>插件不会索取账号、不会安装其他软件，也没有捆绑。为安全起见，请只从本页下载；不要安装从陌生网盘转发的改包。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>为什么 zip 不能直接拖进浏览器安装？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>浏览器加载扩展时读取的是文件夹里的 <code>manifest.json</code>，而不是压缩包。zip 必须先解压，再选择<strong>直接包含 <code>manifest.json</code> 的那一层文件夹</strong>。</p>
+            <p>直接拖 zip 通常会没有反应，或提示「清单文件缺失或不可读取」。如果已经解压却仍报这个错，多半是层级选错了：不要选 zip，不要选外层套着的同名文件夹，也不要进文件夹里只选那几个文件。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>以后怎么更新？需要重新安装吗？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>下载新版 zip → 解压并<strong>覆盖原文件夹</strong> → 打开 <code>edge://extensions</code> → 在「XiaohaiGPT 网页助手」卡片上点「重新加载」↻。不需要重新走开发者模式。</p>
+            <p>如果你把新版解压到了另一个新文件夹：先在扩展管理页「移除」旧的那份，再加载新文件夹。不要同时加载新旧两个文件夹，否则会出现两个同名扩展，图标与数据也不容易分清楚。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>手机或 iPad 能用吗？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>不能。手机版 Edge / Chrome 不支持桌面版的 Side Panel 扩展，这套插件面向 Windows / macOS 的桌面浏览器。Firefox 也不支持这套侧边栏机制。</p>
+            <p>在手机浏览器上可以直接用网页版 XiaohaiGPT：<a href="/xiaohaigpt">hic.zihuanana.top/xiaohaigpt</a>。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>要付费吗？为什么要自己填 API Key？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>插件本身免费、没有内购，但 <strong>v2.0.0dev35 起必须使用你自己的 OpenAI 兼容 API</strong>：在侧边栏设置 →「自带 API（必填）」填写接口地址（如 <code>https://api.deepseek.com</code>）、API Key 和模型名（如 <code>deepseek-chat</code>）后才能问答与抓取待办。调用产生的费用由你填写的 API 服务商按量计费，与插件作者无关。</p>
+            <p>这是为了不再消耗作者的 API 额度。Key 只保存在本机 <code>chrome.storage.local</code>，只发送给你填写的那个接口。没有 API Key 时，可以先用网页版 XiaohaiGPT（默认走本站后端）。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>浏览器提示「读取和更改所有网站上的数据」，会看到我的密码吗？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>这条提示对应「全站访问权限」，用于读取当前页面（以及声明截图 / PDF 附件的权限）。当前自带 API 版实际只发送页面文字与结构，不发送截图与 PDF 全文。它不等于能读密码：插件不读取输入框、文本框或密码框里已经输入的内容，不读 Cookie，不记录浏览历史，也不做统计埋点。</p>
+            <p>检测到登录页时只发送网址与标题，正文、DOM、元素、截图和 PDF 全部不发送；模型建议的点击 / 下载 / 打开也要你点了按钮才执行。<a href="#privacy">查看完整权限与隐私说明</a>。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>侧边栏显示「无法读取」或一直连不上怎么办？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p><strong>无法读取：</strong><code>edge://</code>、<code>chrome://</code>、扩展页和部分浏览器内置页面不能读取；换到普通网页（例如畅课、教务）后，点侧边栏顶部的「重新读取」。</p>
+            <p><strong>连不上 / 提示未配置：</strong>点侧边栏右上角齿轮，在「自带 API（必填）」里确认接口地址（Base URL，如 <code>https://api.deepseek.com</code>，不需要填 <code>/chat/completions</code>）、API Key、模型名都已填写，再点「保存自带 API」。返回 401 / 403 通常是 Key 或模型名不对；也确认你的 API 服务商允许浏览器扩展直接请求。</p>
+            <p>自带 API 模式下，PDF 全文、页面截图、Word / Markdown 导出与对话列表同步已停用；页面文字与结构读取、问答、畅课待办与教务考试识别仍可用。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>它会不会自己点网页、下载文件或提交表单？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>不会。模型最多给出 3 条建议动作（打开链接、下载附件、点击当前页按钮），都会先显示成按钮；只有你点击对应按钮后才执行。</p>
+            <p>它不代填账号密码，不提交登录或其他表单，也不会绕过统一身份认证。登录页不读取正文与截图。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>待办和对话记录存在哪？换电脑还在吗？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>存在当前浏览器的 <code>chrome.storage.local</code> 里，不上传服务器，也不会跨设备同步。换一台电脑或在另一个浏览器配置里安装，是看不到旧记录的。</p>
+            <p>清除浏览器数据，或在侧边栏设置里点「清空对话记录」、在待办页点「清空全部」后，无法恢复。重要的内容请及时自行留档。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CLOSING -->
+  <section class="closing-wrap" aria-labelledby="closing-title">
+    <div class="container">
+      <div class="closing">
+        <div class="closing-glow" aria-hidden="true"></div>
+        <div class="closing-copy">
+          <p class="closing-kicker">下一步</p>
+          <h2 id="closing-title">把侧边栏叫出来，<br>让小海看看<br>你正在学的这一页。</h2>
+          <p>下载 v2.0.0dev35，按三步装好。下次打开网页，小海就在旁边。</p>
+          <div class="closing-actions">
+            <a class="btn btn-white" href="/ai/plugin/xiaohaigpt-extension-v2.0.0dev35.zip" download="xiaohaigpt-extension-v2.0.0dev35.zip">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span>下载插件（Edge / Chrome）</span>
+            </a>
+            <a class="btn btn-outline-light" href="#install">回到安装步骤</a>
+          </div>
+          <p class="closing-links">
+            <a href="/xiaohaigptv2">查看 v2 更新内容 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/xiaohaigpt">回到 XiaohaiGPT <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </p>
+          <p class="closing-fine">免费 · 约 5.9 MB · 开发者预览版（未上架商店）</p>
+        </div>
+        <div class="closing-art" aria-hidden="true">
+          <img src="/ai/plugin/assets/xiaohaigpt-v2-stacked-1221-dark.svg" alt="" width="1920" height="1195">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img class="brand-logo logo-light" src="/ai/plugin/assets/xiaohaigpt-v2-logo-1221.svg" alt="XiaohaiGPT" width="1862" height="301">
+      <img class="brand-logo logo-dark" src="/ai/plugin/assets/xiaohaigpt-v2-logo-1221-dark.svg" alt="XiaohaiGPT" width="1862" height="301">
+      <p>XiaohaiGPT 网页助手 · 浏览器侧边栏插件<br>把当前页面、资料与待办，放回你的学习流程里。</p>
+    </div>
+    <div class="footer-meta">
+      <p>插件 <strong>v2.0.0dev35</strong> · 开发者预览版（未上架商店）<br><span>页面 Version 1.0.1 · Latest Update on 2026.12.21</span></p>
+      <p class="footer-links">
+        <a href="/xiaohaigpt">XiaohaiGPT</a>
+        <a href="/xiaohaigptv2">v2 更新内容</a>
+        <a href="#privacy">隐私与权限</a>
+        <a href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript-note">本页可以正常阅读安装指引；「复制」按钮需要启用 JavaScript，代码文本也可以直接手动选中复制。</div></noscript>
+</body>
+</html>
